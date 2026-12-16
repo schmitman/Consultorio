@@ -40,7 +40,7 @@ export const Agendar: React.FC = () => {
       <main className="max-w-3xl mx-auto px-5 sm:px-10 py-12 lg:py-16">
         <p className="mono">Diagnóstico 1 a 1 · calibración y posicionamiento</p>
         <h1 className="text-5xl sm:text-6xl leading-[1.02] mt-3">Agendá tu <em>diagnóstico</em><span className="dot">.</span></h1>
-        <p className="text-lg text-ink mt-4 max-w-xl">1 encuentro de 90 min + devolución escrita, por videollamada.</p>
+        <p className="text-lg text-ink mt-4 max-w-xl">1 encuentro de 60 min + devolución escrita, por videollamada.</p>
 
         <Paso n="1" titulo="Elegí día y horario">
           {embebible ? (
