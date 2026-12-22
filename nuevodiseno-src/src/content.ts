@@ -122,6 +122,7 @@ export const COLUMNAS: Aparicion[] = [
 ];
 
 export const CHARLAS: Aparicion[] = [
+  { fecha: '2026-12-02', tipo: 'Nota', medio: 'La Nación', titulo: 'La advertencia de una experta sobre el uso de IA para la búsqueda de talento', url: 'https://www.lanacion.com.ar/economia/IA/la-advertencia-de-una-experta-sobre-el-uso-de-ia-para-la-busqueda-de-talento-nid01122026/' },
   { fecha: '2026-10-21', tipo: 'Charla', medio: 'Universidad de San Andrés · Maestría en IA', titulo: 'Carreras profesionales en Data/AI: del especialista técnico al líder de impacto', url: 'https://eventos.udesa.edu.ar/159586/detail/carreras-profesionales-en-dataai-del-especialista-tecnico-al-lider-de-impacto.html', cta: 'Inscripción', detalle: '19 h · Auditorio Sede Riobamba (Riobamba 1276), CABA · Con Maika Basavilbaso y Mayra Sciarrillo, modera Patricio Rocca' },
   { fecha: '2026-10-20', tipo: 'Charla', medio: 'SAIAConf 2026', titulo: 'Panel «El futuro del trabajo: donde la IA nunca va a reemplazarnos»', url: 'https://saiaconf.ar/#entradas', detalle: '12:15 · Escenario Horizonte · Costa Salguero, CABA' },
   { fecha: '2026-10-04', tipo: 'Podcast', medio: 'Es Más Complejo, con Nico Lucca', titulo: '¿Sirve la IA para encontrar empleo?', url: 'https://www.youtube.com/watch?v=yNsbiTsJU9s' },
