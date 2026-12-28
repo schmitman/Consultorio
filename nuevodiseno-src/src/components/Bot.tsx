@@ -1,7 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { MessageCircle, X } from 'lucide-react';
 import { QUESTIONS, PROGRAM_NAMES, EMAIL, mailto, type Score } from '../content';
-import { track } from '../analytics';
+import { track, trackCtaAgendar } from '../analytics';
 
 // Mini bot de "Hablemos": hace las 4 preguntas del diagnóstico, recomienda un formato y, si la persona quiere,
 // arma un mail para Mara con sus respuestas, nombre y email. Para los grupales, anota a la persona en la lista de espera
@@ -351,7 +351,7 @@ export const Bot: React.FC = () => {
             {etapa === 'resultado' && (
               <>
                 {r.name === PROGRAM_NAMES.diag && (
-                  <a href={`${import.meta.env.BASE_URL}agendar/`} onClick={() => track('bot_agendar')} className="block w-full text-left px-4 py-2.5 min-h-[44px] border bg-ink text-paper border-ink hover:bg-rose-deep font-medium">Agendar el diagnóstico →</a>
+                  <a href={`${import.meta.env.BASE_URL}agendar/`} onClick={() => { track('bot_agendar'); trackCtaAgendar('bot'); }} className="block w-full text-left px-4 py-2.5 min-h-[44px] border bg-ink text-paper border-ink hover:bg-rose-deep font-medium">Agendar el diagnóstico →</a>
                 )}
                 {r.modo === 'grupal' && (
                   <Opcion principal onClick={() => { yo('Quiero sumarme a la lista de espera'); empezarLista(r.name, true); }}>Sumarme a la lista de espera →</Opcion>

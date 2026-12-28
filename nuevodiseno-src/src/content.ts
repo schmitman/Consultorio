@@ -11,8 +11,18 @@ export const BONDY = 'https://wearebondy.com';
 export const AGENDA = {
   calendario: 'https://calendar.google.com/calendar/appointments/schedules/AcZssZ3-ZPAwTHxOYCGpt0bAUB4ITPLIdFdWZQ72jVP3CQgUPcEYMD0uzvHBWgeCf1umIkperog2umXa?gv=true',
   monto: '$165.000 ARS',
+  montoNumero: 165000,
+  moneda: 'ARS',
   linkPago: 'https://mpago.la/1kFiKrv', // Mercado Pago: "Diagnóstico 1 a 1 · Mara Schmitman", $165.000 (monto actualizado el 16/12)
   alias: 'mara.s.santander',
+};
+
+// Llamado al Diagnóstico 1 a 1 (sesión paga). El plan de acción es lo que se lleva la persona.
+export const CTA_AGENDAR = {
+  href: '/agendar/',
+  boton: 'Agendar el diagnóstico →',
+  texto: 'En el Diagnóstico 1 a 1 te llevás un plan de acción concreto para tu búsqueda laboral remota.',
+  detalle: '1 encuentro de 60 min + devolución escrita. Sesión paga.',
 };
 
 const BODY = 'Hola Mara,\n\nTe cuento mi situación:\n\n\nMi LinkedIn o CV:\n';
