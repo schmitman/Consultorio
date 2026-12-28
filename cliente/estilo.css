@@ -75,7 +75,7 @@ main{padding-block:clamp(2rem,5vw,3.5rem) 5rem}
 .pos dt{color:var(--mut)}.pos dd{margin:0}
 .urge{color:#9A3B1E;font-weight:600}
 details{border-top:1px solid var(--rule)}details:last-of-type{border-bottom:1px solid var(--rule);margin-bottom:1rem}
-summary{cursor:pointer;min-height:48px;display:flex;align-items:center;gap:.6rem;font-weight:500;list-style:none}
+summary{cursor:pointer;min-height:48px;padding:.55rem 0;line-height:1.35;display:flex;align-items:center;gap:.6rem;font-weight:500;list-style:none}
 summary::-webkit-details-marker{display:none}summary::before{content:"+";font-size:1.3rem;color:var(--green);width:1rem}
 details[open]>summary::before{content:"\2212"}
 .texto{white-space:pre-wrap;background:var(--card);border:1px solid var(--rule);padding:1rem 1.2rem;margin:0 0 .8rem;overflow-wrap:anywhere}

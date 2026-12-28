@@ -272,7 +272,7 @@ function practicar(b) {
   const paso = () => { const q = 60 - Math.floor((Date.now() - practicar.desde) / 1000), a = Math.abs(q); r.textContent = `${q < 0 ? '+' : ''}${Math.floor(a / 60)}:${String(a % 60).padStart(2, '0')}`; r.classList.toggle('pasado', q < 0); };
   paso(); reloj = setInterval(paso, 250);
 }
-addEventListener('hashchange', () => { if (!D) return; if (vistaActual() !== 'seguimiento') { editando = null; borrador = null; } pintar(); const n = $('nav'); if (scrollY > n.offsetTop) scrollTo(0, n.offsetTop); });
+addEventListener('hashchange', () => { if (!D) return; if (vistaActual() !== 'seguimiento') { editando = null; borrador = null; } pintar(); const y = $('main').offsetTop - $('nav').offsetHeight; if (scrollY > y) scrollTo(0, y); });
 
 // ---------- entrada ----------
 async function entrar(c) {
