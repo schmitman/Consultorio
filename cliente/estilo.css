@@ -122,3 +122,4 @@ footer{border-top:1px solid var(--rule);padding:1.5rem 0 3rem;font-size:.9rem;co
  .inf td,.inf th{display:block;border:0;padding:.2rem 0}.inf thead{display:none}.inf tr{display:block;border-bottom:1px solid var(--rule);padding:.8rem 0}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+html{background:#999}body{width:360px;margin:0;box-shadow:0 0 0 1px red}.previa{display:none}

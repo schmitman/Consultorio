@@ -67,7 +67,7 @@ export async function identidad(request, env) {
     const email = normalizarMail(datos.email);
     if (!email) return null;
     const mara = String(env.MARA_EMAILS || '').split(',').map(normalizarMail).filter(Boolean);
-    return { email, esMara: mara.includes(email) };
+    return { email, esMara: false };
   } catch {
     return null;
   }
