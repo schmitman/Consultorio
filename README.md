@@ -17,5 +17,14 @@ El retorno de Mercado Pago vive en `/agendar/gracias`. Esa página lee `status` 
 
 Para verificar el pago contra Mercado Pago hace falta `MP_ACCESS_TOKEN` en Pages. El webhook `POST /api/mercadopago` registra el mismo evento por Measurement Protocol cuando están `MP_ACCESS_TOKEN` y `GA_API_SECRET`. `MP_WEBHOOK_SECRET` es opcional y valida la firma.
 
+## Espacio de clientes
+Cada cliente entra por `maraschmitman.com/<Nombre>` con su mail; Mara entra por `/cliente` y ve a todos, sin poder modificar.
+
+- **Ingreso:** Cloudflare Access pide el mail y manda un código. `functions/_lib/acceso.js` valida el token en cada pedido y, si falta o no es válido, no sale ningún dato (también en `.pages.dev`).
+- **Datos:** base D1 con binding `DB_CLIENTES` (`scripts/cliente-schema.sql`). **Nunca van a este repo, que es público**: ni nombres, ni mails, ni informes.
+- **Variables de Pages:** `ACCESS_TEAM_DOMAIN`, `ACCESS_AUD`, `MARA_EMAILS`. Sin ellas o sin la base, el sitio funciona igual y el espacio queda cerrado.
+- **Pantallas:** `cliente/` se edita a mano (no lo genera el workflow). `_routes.json` deja la portada, la agenda y los archivos estáticos fuera de las Functions; si se suma una página nueva al sitio, conviene agregarla ahí.
+- **Pruebas:** `node --test scripts/cliente.test.mjs`.
+
 ## Contenido
 Textos, programas, preguntas frecuentes y prensa viven en `nuevodiseno-src/src/content.ts`.
