@@ -24,6 +24,7 @@ button.suave{border-color:transparent;text-decoration:underline;text-underline-o
 button:disabled{opacity:.45;cursor:default}
 :focus-visible{outline:3px solid var(--green);outline-offset:2px}
 input:not([type=radio]),textarea,select{width:100%;min-height:44px;font-size:16px;padding:.55rem .75rem;border:1px solid #B9B8B2;background:var(--card);border-radius:0}
+input[type=date]{-webkit-appearance:none;appearance:none;min-width:0}
 textarea{min-height:7rem;resize:vertical;line-height:1.5}
 label{display:block;font-size:.9rem;font-weight:500}
 label>input,label>textarea,label>select{margin-top:.3rem;font-weight:450}
@@ -114,6 +115,10 @@ footer{border-top:1px solid var(--rule);padding:1.5rem 0 3rem;font-size:.9rem;co
  .tapa-fila,.semana,.practica,.elegir,.ficha,.post,.inf .options,.gente>a{grid-template-columns:minmax(0,1fr)}
  .pos{grid-template-columns:3rem minmax(0,1fr);gap:.4rem .9rem}.pos .n{font-size:2.8rem}
  .pos dl{grid-template-columns:minmax(0,1fr);gap:.1rem}.pos dd{margin-bottom:.6rem}
+ main{padding-top:1.6rem}.tapa-fila{padding-bottom:1.6rem}
+ nav .ancho{gap:1.35rem;-webkit-mask:linear-gradient(90deg,#000 88%,transparent);mask:linear-gradient(90deg,#000 88%,transparent);padding-right:3rem}
+ .practica>div:first-child{position:sticky;top:53px;background:var(--card);padding:.6rem 0;z-index:2}.reloj{font-size:3.8rem}
+ .elegir button,.ficha button{width:100%}
  .inf td,.inf th{display:block;border:0;padding:.2rem 0}.inf thead{display:none}.inf tr{display:block;border-bottom:1px solid var(--rule);padding:.8rem 0}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}

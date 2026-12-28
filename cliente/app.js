@@ -182,6 +182,8 @@ function pintar() {
   document.querySelectorAll('nav a').forEach((a) => a.hash === '#' + v ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
   $('main .ancho').innerHTML = ver[v]();
   tapa();
+  const act = $('nav a[aria-current]'), fila = act.parentElement;
+  fila.scrollLeft = act.offsetLeft - (fila.clientWidth - act.offsetWidth) / 2;
 }
 function abrirCliente() {
   document.title = `${D.nombre} · Mara Schmitman`;
