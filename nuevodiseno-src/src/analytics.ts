@@ -37,3 +37,49 @@ export function trackView(view: string) {
     page_location: `${location.origin}/${view === 'inicio' ? '' : '#' + view}`,
   });
 }
+
+// Clics hacia /agendar, distinguibles por sección (inicio, caminos, programas, bot).
+export function trackCtaAgendar(ubicacion: string) {
+  track('cta_agendar', { ubicacion });
+}
+
+const PAGOS_KEY = 'ms_pago_aprobado';
+
+export function pagoYaRegistrado(paymentId: string) {
+  try {
+    const raw = localStorage.getItem(PAGOS_KEY);
+    const ids = raw ? JSON.parse(raw) as unknown : [];
+    return Array.isArray(ids) && ids.includes(paymentId);
+  } catch {
+    return false;
+  }
+}
+
+export function marcarPagoRegistrado(paymentId: string) {
+  try {
+    const raw = localStorage.getItem(PAGOS_KEY);
+    const ids = raw ? JSON.parse(raw) as unknown : [];
+    const lista = Array.isArray(ids) ? ids.filter((x) => typeof x === 'string') : [];
+    if (!lista.includes(paymentId)) lista.push(paymentId);
+    localStorage.setItem(PAGOS_KEY, JSON.stringify(lista.slice(-40)));
+  } catch { /* sin storage: el evento igual se manda una vez en esta carga */ }
+}
+
+// Pago real aprobado. Distinto de pago_mercadopago, que solo marca el clic al link de pago.
+export function trackPagoAprobado(params: {
+  payment_id: string;
+  value?: number;
+  currency?: string;
+  origen: string;
+}) {
+  if (!params.payment_id || pagoYaRegistrado(params.payment_id)) return false;
+  track('pago_aprobado', {
+    payment_id: params.payment_id,
+    transaction_id: params.payment_id,
+    value: params.value,
+    currency: params.currency,
+    origen: params.origen,
+  });
+  marcarPagoRegistrado(params.payment_id);
+  return true;
+}

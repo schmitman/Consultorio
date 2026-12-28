@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
-import { CAMINOS, PROGRAMAS, FAQ, LINKEDIN, BONDY, EMAIL, COLUMNAS, CHARLAS, mailto, type Mode, type Aparicion } from '../content';
+import { CAMINOS, PROGRAMAS, FAQ, LINKEDIN, BONDY, EMAIL, COLUMNAS, CHARLAS, CTA_AGENDAR, AGENDA, mailto, type Mode, type Aparicion } from '../content';
 import { abrirBot } from './Bot';
+import { trackCtaAgendar } from '../analytics';
 const nombreAMano = `${import.meta.env.BASE_URL}img/nombre-mara-schmitman.png`; // nombre escrito a mano por Mara
 const retrato = `${import.meta.env.BASE_URL}img/mara-schmitman.png`; // retrato sin fondo, sobre un tono neutro
 
@@ -22,6 +23,18 @@ export const Portada: React.FC = () => (
     <div className="flex flex-wrap gap-3 mt-7">
       <a href={mailto('Consulta de carrera')} className="btn btn-dark">Hablemos →</a>
       <button type="button" onClick={() => abrirBot()} className="btn-link">Diagnóstico de 2 minutos</button>
+    </div>
+    <div className="mt-8 pt-6 border-t hairline max-w-lg">
+      <p className="mono">Diagnóstico 1 a 1 · {AGENDA.monto}</p>
+      <p className="text-base text-ink mt-2">{CTA_AGENDAR.texto}</p>
+      <p className="text-sm text-muted mt-1">{CTA_AGENDAR.detalle}</p>
+      <a
+        href={`${import.meta.env.BASE_URL}agendar/`}
+        onClick={() => trackCtaAgendar('inicio')}
+        className="btn btn-dark mt-4"
+      >
+        {CTA_AGENDAR.boton}
+      </a>
     </div>
     <p className="mt-8 text-sm text-muted">
       <span className="font-semibold text-ink">18+ años</span> armando equipos, del lado de quien decide a quién se contrata.
@@ -56,6 +69,18 @@ export const Caminos: React.FC = () => (
           </article>
         );
       })}
+    </div>
+    <div className="mt-12 pt-8 border-t hairline">
+      <p className="mono">Diagnóstico 1 a 1 · {AGENDA.monto}</p>
+      <p className="text-base text-ink mt-2">{CTA_AGENDAR.texto}</p>
+      <p className="text-sm text-muted mt-1">{CTA_AGENDAR.detalle}</p>
+      <a
+        href={`${import.meta.env.BASE_URL}agendar/`}
+        onClick={() => trackCtaAgendar('caminos')}
+        className="btn btn-dark mt-4"
+      >
+        {CTA_AGENDAR.boton}
+      </a>
     </div>
   </div>
 );
@@ -97,7 +122,7 @@ export const Programas: React.FC = () => {
               </div>
               <div className="col-start-2 sm:col-start-auto mt-2 sm:mt-0 flex flex-wrap sm:flex-col sm:items-end gap-x-5 gap-y-1">
                 {p.subject === 'Consulta: diagnóstico 1 a 1' && (
-                  <a href={`${import.meta.env.BASE_URL}agendar/`} className="text-sm text-ink font-medium whitespace-nowrap underline decoration-1 underline-offset-[5px] decoration-green hover:decoration-ink">Agendar →</a>
+                  <a href={`${import.meta.env.BASE_URL}agendar/`} onClick={() => trackCtaAgendar('programas')} className="text-sm text-ink font-medium whitespace-nowrap underline decoration-1 underline-offset-[5px] decoration-green hover:decoration-ink">Agendar →</a>
                 )}
                 {p.mode === 'grupal' ? (
                   <button type="button" onClick={() => abrirBot(p.title)} className="text-sm text-ink font-medium whitespace-nowrap underline decoration-1 underline-offset-[5px] decoration-green hover:decoration-ink text-left">Sumarme a la lista de espera →</button>
