@@ -28,8 +28,8 @@ Cada cliente entra por `maraschmitman.com/<Nombre>` con su mail; Mara entra por 
 
 ## Guía de tiendas y su contador
 - `guia/`: la guía de tiendas de avellanedaynazca.com.ar (se genera afuera de este repo; no se edita a mano). La publica un proyecto aparte de Cloudflare Pages, `guia-avellaneda`, con `guia` como carpeta raíz y su propia función en `guia/functions/`.
-- `avellaneda/`: guía de tiendas (se genera afuera de este repo; no se edita a mano).
-- **Contador:** la guía avisa a `POST /avellaneda/contar` (`functions/avellaneda/contar.js`), que suma totales por día y por tienda en la base D1 con binding `DB_GUIA` (`scripts/guia-schema.sql`). No guarda datos de quien visita. Sin la base, no hace nada.
+- `avellaneda/`: solo pasa a la dirección nueva y lleva las tiendas guardadas. `functions/avellaneda/contar.js` queda para quien tenga la página vieja abierta.
+- **Contador:** la guía avisa a `POST /contar` (y la vieja a `/avellaneda/contar`) (`functions/avellaneda/contar.js`), que suma totales por día y por tienda en la base D1 con binding `DB_GUIA` (`scripts/guia-schema.sql`). No guarda datos de quien visita. Sin la base, no hace nada.
 - **Panel:** `/cliente/guia/`, solo para Mara, detrás de Cloudflare Access. Los números no están en este repo.
 - **Pruebas:** `node --test scripts/guia.test.mjs`.
 
