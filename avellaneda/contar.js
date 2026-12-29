@@ -35,7 +35,7 @@
   const espera = new Map();
   const ojo = new IntersectionObserver(l => { for (const x of l) {
     clearTimeout(espera.get(x.target)); espera.delete(x.target);
-    if (x.isIntersecting) espera.set(x.target, setTimeout(() => { ojo.unobserve(x.target); espera.delete(x.target); if (x.target.isConnected) contar(x.target.querySelector('[data-t]')?.dataset.t, 'vio'); }, 1000));
+    if (x.intersectionRatio >= .6) espera.set(x.target, setTimeout(() => { ojo.unobserve(x.target); espera.delete(x.target); if (x.target.isConnected) contar(x.target.querySelector('[data-t]')?.dataset.t, 'vio'); }, 1000));
   } }, { threshold: .6 });
   const lis = document.getElementById('lis');
   const mirar = () => { ojo.disconnect(); for (const t of espera.values()) clearTimeout(t); espera.clear(); for (const a of lis.querySelectorAll('article.t')) ojo.observe(a); };
