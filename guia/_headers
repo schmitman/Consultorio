@@ -3,3 +3,6 @@
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin
   Permissions-Policy: camera=(), microphone=(), geolocation=()
+# la dirección provisoria queda fuera de los buscadores, para que la guía no salga repetida
+https://guia-avellaneda.pages.dev/*
+  X-Robots-Tag: noindex
