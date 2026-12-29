@@ -23,9 +23,9 @@ const svg=k=>`<svg viewBox="0 0 64 64" fill="currentColor" aria-hidden="true">${
 const PAR=['#efe7da','#d9b8a4','#dfe0da','#c9d3c0','#e8cfa6','#cfc8d6'],DARK=['#4a4260','#5a4152','#45465a','#3f4a50','#584a4a','#4b3f66'];
 const TIP={'musculosa/top':'Musculosa o top','short/bermuda':'Short o bermuda','camisa/blusa':'Camisa o blusa','pantalon':'Pantalón','campera/abrigo':'Campera o abrigo','blazer/chaleco':'Blazer o chaleco','buzo/sweater':'Buzo o sweater','malla/bikini':'Malla o bikini','body/bebe':'Body','corpino':'Corpiño','bombacha/boxer':'Bombacha o bóxer','bijou':'Bijou'};
 const tip=t=>TIP[t]||t[0].toUpperCase()+t.slice(1);
-let T=[],X=[],M={},guard=new Set(),orden='min',rubro='',calle='';
+let T=[],X=[],M=Object.create(null),guard=new Set(),orden='min',rubro='',calle='';
 const F={min:'',niv:new Set(),pub:new Set(),ext:new Set()};
-try{guard=new Set(JSON.parse(localStorage.getItem('guardadas')||'[]'))}catch{}
+try{const g=JSON.parse(localStorage.getItem('guardadas')||'[]');if(Array.isArray(g))guard=new Set(g.filter(k=>typeof k==='string'))}catch{}
 
 const niv=t=>t.nivel_precio?`<span class="pr" role="img" aria-label="Precio ${t.nivel_precio} de 5">${'$'.repeat(t.nivel_precio)}<i>${'$'.repeat(5-t.nivel_precio)}</i></span>`:'<span class="sd">Precio sin dato</span>';
 const compra=t=>(t.solo_reventa?'Solo revendedores, ':'')+compra0(t).replace(/^M/,m=>t.solo_reventa?'m':m),compra0=t=>t.compra==='una'?'Sin mínimo publicado':t.compra==='minimo'?'Mínimo '+P(t.minimo):t.id==='swaga'?'Mínimo 10 prendas':'Mínimo a consultar';
@@ -100,7 +100,7 @@ function pintarMapa(l){const dir=d=>!calle||calle==='*'||N(d).includes(ult(calle
 function pintar(mas){if(mas!==1)tope=48;const b=filtradas(),n=b.r.length,az=vista==='az',ma=vista==='ma';$('vta').setAttribute('aria-pressed',!az&&!ma);$('vaz').setAttribute('aria-pressed',az);$('vma').setAttribute('aria-pressed',ma);$('lis').hidden=$('ord').hidden=az||ma;$('mpc').hidden=!ma;$('az').hidden=!az;$('abc').hidden=!az;$('mas').hidden=az||ma||n<=tope;$('mas').textContent=`Mostrar más (quedan ${n-tope})`;$('cnt').textContent=(n===1?'1 tienda':n+' tiendas')+(calle&&calle!=='*'?' en '+calle:calle?' en otras calles':'');$('tcal').hidden=!calle;const qq=$('q').value.trim(),eq=b.cor?` Buscamos “${E(b.cor)}”.`:'';
  $('nia').innerHTML=!qq?'Encuentra por nombre, prenda, rubro o calle, aunque lo escribas con algún error.':n?`${n===1?'Hay 1 tienda':`Hay ${n} tiendas`}${calle?' en la calle elegida':''}.${eq} <button type="button" class="lk" id="ver">Ver la lista</button>`:calle&&filtradas(1).r.length?`En esa calle no hay. En todas las calles hay ${filtradas(1).r.length}. <button type="button" class="lk" id="tc2">Ver todas las calles</button>`:'No encontramos tiendas con eso. Probá con otra palabra.';pintarCalle(b.r);if(az){$('lis').innerHTML='';pintarAZ(b.r);document.documentElement.style.setProperty('--bh',$('bar').offsetHeight+'px')}else{const x=$('q').value.trim()?enModatex().slice(0,6):[];$('otx').hidden=!x.length;$('otx').innerHTML='También venden en Modatex, sin dirección confirmada: '+x.map(o=>`<a href="${U(o.url)}" target="_blank" rel="noopener">${E(o.nombre)}</a>`).join(', ')+'.';$('az').innerHTML='';$('lis').innerHTML=ma?'':b.r.slice(0,tope).map(t=>carta(t)).join('');if(ma)pintarMapa(b.r)}
  const act=(F.min?1:0)+F.niv.size+F.pub.size+F.ext.size;$('abre').textContent=act?`Filtros (${act})`:'Filtros';$('lim').hidden=!$('q').value;
- $('vac').hidden=(!!n||!!$('q').value.trim()&&!$('otx').hidden)&&!b.par;$('vac').textContent=!n?(F.ext.has('gu')&&!guard.size?'Todavía no guardaste ninguna. Tocá el corazón de una tienda y queda acá, en este dispositivo.':'Ninguna tienda cumple con todo eso. Probá sacando un filtro o con menos palabras.'):b.par?'Ninguna cumple con todo lo que escribiste. Estas son las que más se acercan.':'';
+ $('vac').hidden=(!!n||!!$('q').value.trim()&&!$('otx').hidden)&&!b.par;$('vac').textContent=!n?(F.ext.has('gu')&&!guard.size?'Todavía no tenés favoritas. Tocá el corazón de una tienda y queda acá, en este navegador.':'Ninguna tienda cumple con todo eso. Probá sacando un filtro o con menos palabras.'):b.par?'Ninguna cumple con todo lo que escribiste. Estas son las que más se acercan.':'';
  document.querySelectorAll('#rub button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.r===rubro))}
 let fila=[],puestos=0;
 const sumar=()=>{const v=fila.slice(puestos,puestos+24);if(!v.length)return;$('cua').insertAdjacentHTML('beforeend',v.map((t,i)=>{const k=puestos+i,a=fila[k-1];return((!calle||calle==='*')&&t.calle!==a?.calle?`<span class="esq">${E(t.calle==='Otra'?'Otras calles':t.calle)}</span>`:'')+local(t,k)}).join(''));puestos+=v.length};
@@ -118,11 +118,44 @@ function ficha(t){window.contar?.(t.id,'ficha');const i=T.indexOf(t),pr=t.precio
 <h3>Reputación</h3><p>${U(t.resenas_url)?`<a href="${U(t.resenas_url)}" target="_blank" rel="noopener">Leer sus reseñas en Google Maps</a>`:'<a href="https://www.google.com/maps/search/'+encodeURIComponent(t.nombre+' '+t.direcciones[0]+' Flores Buenos Aires')+'" target="_blank" rel="noopener">Buscar sus reseñas en Google Maps</a>'}</p>${t.prensa?`<p style="margin-top:8px">La nombraron: ${t.prensa.map(p=>`<a href="${U(p.url)}" target="_blank" rel="noopener">${E(p.medio)}</a>${p.fecha?' ('+E(String(p.fecha).slice(0,4))+')':''}`).join(', ')}.</p>`:''}
 ${U(t.fuente)?`<p class="sd" style="font-size:14px;margin-top:22px">La dirección sale de <a href="${U(t.fuente)}" target="_blank" rel="noopener">esta página</a>. Datos relevados el 28/12/2026.</p>`:''}<p style="margin-top:14px"><button type="button" class="bil" data-bic><svg viewBox="0 0 32 32" aria-hidden="true"><g fill="none" stroke="#1b1a1f" stroke-width="2" stroke-linecap="round"><path d="M13 7.5 10.5 4M19 7.5 21.5 4M7.5 14 3.5 12M6.5 19H2.500M7.5 24l-3.5 2.500M24.5 14l4-2M25.5 19h4M24.5 24l3.5 2.5"/></g><path d="M10 11a6 5.5 0 0 1 12 0z" fill="#1b1a1f"/><ellipse cx="16" cy="19" rx="9.5" ry="10" fill="#cf1b37" stroke="#1b1a1f" stroke-width="2"/><path d="M16 9.500V29" stroke="#1b1a1f" stroke-width="2"/><g fill="#1b1a1f"><circle cx="11.5" cy="15.5" r="1.9"/><circle cx="20.5" cy="15.5" r="1.9"/><circle cx="11.5" cy="22" r="1.9"/><circle cx="20.5" cy="22" r="1.9"/></g></svg><span>Avisar un error de esta tienda</span></button></p></div>`;$('dlg').scrollTop=0}
 let foco=null,nuestro=false;const HV={ta:'guia',az:'a-la-z',ma:'mapa'};
-function ruta(){const h=location.hash.slice(1);const v={'a-la-z':'az',mapa:'ma'}[h];if(v&&vista!==v){vista=v;pintar();$('vaz').closest('section').scrollIntoView({block:'start'})}const t=h.startsWith('t-')&&M[h.slice(2)];if(t){ficha(t);if(!$('dlg').open){foco=document.activeElement;$('dlg').showModal()}document.documentElement.style.overflow='hidden'}else if($('dlg').open)$('dlg').close()}
+function ruta(){const h=location.hash.slice(1);const v={'a-la-z':'az',mapa:'ma'}[h];if(v&&vista!==v){vista=v;pintar();$('vaz').closest('section').scrollIntoView({block:'start'})}const t=h.startsWith('t-')&&M[h.slice(2)];if(t){ficha(t);if(!$('dlg').open){foco=document.activeElement;$('dlg').showModal()}document.documentElement.style.overflow='hidden'}else if($('dlg').open)$('dlg').close();rutaFav(h)}
 const cerrar=()=>{if(nuestro){nuestro=false;history.back()}else location.hash=HV[vista]};
-$('dlg').addEventListener('close',()=>{document.documentElement.style.overflow='';if(location.hash.startsWith('#t-'))cerrar();foco?.focus?.({preventScroll:true})});
+$('dlg').addEventListener('close',()=>{document.documentElement.style.overflow=$('favd')?.open?'hidden':'';if(location.hash.startsWith('#t-'))cerrar();foco?.focus?.({preventScroll:true})});
 addEventListener('hashchange',ruta);
 
+// ---------- mis favoritas ----------
+const mias=()=>[...guard].filter(k=>M[k]).reverse(),leerGuard=()=>{try{const v=localStorage.getItem('guardadas'),g=v&&JSON.parse(v);if(Array.isArray(g))guard=new Set(g.filter(k=>typeof k==='string'))}catch{}},
+ anotarGuard=()=>{try{localStorage.setItem('guardadas',JSON.stringify([...guard]))}catch{}},cuantas=n=>n===1?'1 tienda':n+' tiendas';
+let ajena=null,favPropio=false,favReloj=0;
+function favN(){document.querySelectorAll('[data-g]').forEach(b=>b.setAttribute('aria-pressed',guard.has(b.dataset.g)));if(!$('favb'))return;const n=mias().length;$('favb').hidden=false;$('favn').hidden=!n;$('favn').textContent=n;$('favb').setAttribute('aria-label',n?'Mis favoritas, '+cuantas(n):'Mis favoritas')}
+function favAviso(k){if(!$('favt'))return;if($('favd').open)pintarFav('',1);clearTimeout(favReloj);const si=guard.has(k)&&!document.querySelector('dialog[open]');$('favt').hidden=!si;if(si){$('favt').innerHTML='<span>Quedó en tus favoritas.</span><button type="button" id="favv">Ver la lista</button>';favReloj=setTimeout(()=>$('favt').hidden=true,5000)}}
+// de lo que venga en el link solo se usan los nombres que existen en la guía
+const abrirLista=h=>{let s=h.slice(6).split('&')[0];try{s=decodeURIComponent(s)}catch{}const v=[...new Set(s.toLowerCase().split(/[^a-z0-9-]+/).filter(Boolean))].slice(0,2000);return{si:v.filter(k=>M[k]),no:v.filter(k=>!M[k]).length}};
+const linkLista=()=>(document.querySelector('link[rel=canonical]')?.href||location.origin+'/')+'#lista='+mias().join('.');
+function pintarFav(msj,soloTexto){const p=$('favp'),l=$('favl');let ids,h,t='';
+ if(ajena){ids=ajena.si;const f=ids.filter(k=>!guard.has(k)).length,n=ids.length;h='Te mandaron una lista';
+  t=n?`<p>${n===1?'Es 1 tienda':'Son '+cuantas(n)} de la guía.${ajena.no?ajena.no===1?' Venía otra que no encontramos.':` Venían otras ${ajena.no} que no encontramos.`:''}${f?' Si las sumás, las favoritas que ya tenías quedan como están.':''}</p>`+(f?`<div class="bib"><button type="button" class="bot" id="favs">${f===n?n===1?'Sumarla a mis favoritas':'Sumarlas a mis favoritas':f===1?'Sumar la que me falta':`Sumar las ${f} que me faltan`}</button></div>`:`<p class="favm">${n===1?'Ya la tenés':'Ya las tenés todas'} en tus favoritas.</p>`)
+   :`<p>${ajena.no?'Las tiendas de este link no están en la guía.':'Este link vino sin tiendas.'} Pedile a quien te lo mandó que lo copie de nuevo.</p>`;
+  if(!f)t+='<div class="bib"><button type="button" class="bot" id="favy">Ver mis favoritas</button></div>'}
+ else{ids=mias();h='Mis favoritas';
+  t=ids.length?`<p>${cuantas(ids.length)[0].toUpperCase()+cuantas(ids.length).slice(1)}, sin crear cuenta. Quedan en este navegador. Para verlas en otro celular o pasárselas a alguien, mandá el link de tu lista.</p><div class="bib">${navigator.share?'<button type="button" class="bot" id="favm">Mandar mi lista</button>':''}<button type="button" class="${navigator.share?'no':'bot'}" id="favk">Copiar el link</button></div>`
+   :'<p>Todavía no tenés ninguna. Tocá el corazón de una tienda y la encontrás acá la próxima vez, sin crear cuenta.</p>'}
+ $('favh').textContent=h;p.innerHTML=t+'<p class="favm" id="favr" role="status"></p>';$('favr').textContent=msj||'';if(!soloTexto)l.innerHTML=ids.map(k=>carta(M[k])).join('')}
+function rutaFav(h){const d=$('favd');if(!d||h.startsWith('t-'))return;const rec=h.startsWith('lista=');
+ if(rec||h==='favoritas'){const ya=d.open&&d.dataset.h===h;if(ya){document.documentElement.style.overflow='hidden';return}d.dataset.h=h;ajena=rec?abrirLista(h):null;pintarFav();$('favt').hidden=true;if(!d.open)d.showModal();d.scrollTop=0;document.documentElement.style.overflow='hidden';window.medirFav?.(rec?'recibir lista':'abrir')}
+ else if(d.open)d.close()}
+if($('favd')){
+ $('favb').onclick=()=>{favPropio=true;location.hash='favoritas'};
+ $('favd').addEventListener('close',()=>{document.documentElement.style.overflow='';const h=location.hash;if(h==='#favoritas'||h.startsWith('#lista=')){if(favPropio)history.back();else history.replaceState(null,'','#'+HV[vista])}favPropio=false});
+ const copiar=async()=>{const u=linkLista();try{await navigator.clipboard.writeText(u);$('favr').textContent='Link copiado. Pegalo donde quieras: abre estas tiendas.'}catch{$('favr').innerHTML='Copiá este link:<input id="favu" readonly aria-label="Link de tu lista">';$('favu').value=u;$('favu').select()}};
+ $('favd').addEventListener('click',async e=>{const i=e.target.id;
+  if(i==='favc'||i==='favd')$('favd').close();
+  else if(i==='favk'){window.medirFav?.('copiar link');copiar()}
+  else if(i==='favm'){window.medirFav?.('mandar lista');try{await navigator.share({title:'Mis tiendas favoritas',text:'Mis tiendas favoritas de Flores:',url:linkLista()})}catch(x){if(x?.name!=='AbortError')copiar()}}
+  else if(i==='favs'||i==='favy'){const nue=i==='favs'?ajena.si.filter(k=>!guard.has(k)):[];if(nue.length){leerGuard();nue.reverse().forEach(k=>guard.add(k));anotarGuard();window.medirFav?.('sumar lista');if(F.ext.has('gu'))pintar()}
+   history.replaceState(null,'','#favoritas');$('favd').dataset.h='favoritas';ajena=null;favN();pintarFav(nue.length?'Listo, '+(nue.length===1?'se sumó 1 tienda.':'se sumaron '+nue.length+' tiendas.'):'');$('favd').scrollTop=0}});
+ $('favt').addEventListener('click',e=>{if(e.target.id==='favv'){favPropio=true;location.hash='favoritas'}});
+ addEventListener('storage',e=>{if(e.key==='guardadas'){leerGuard();favN();if(F.ext.has('gu'))pintar()}})}
 // ---------- armado ----------
 $('ej').innerHTML=['Vestidos de fiesta','Jeans sin mínimo','Talles grandes','Ropa de bebé','Sábanas','Zapatillas','Helguera'].map(x=>`<button type="button">${E(x)}</button>`).join('');
 const aLista=()=>$('vta').closest('section').scrollIntoView({block:'start',behavior:'smooth'});
@@ -132,7 +165,7 @@ const op=(id,tipo,l)=>$(id).innerHTML=l.map(([v,n])=>`<label><input type="${tipo
 op('fmin','radio',[['','Todas'],['una','Sin mínimo publicado'],['50000','Hasta $50.000'],['100000','Hasta $100.000']]);
 op('fniv','checkbox',[1,2,3,4,5].map(n=>[n,'$'.repeat(n)]));
 op('fpub','checkbox',[['mujer','Mujer'],['hombre','Hombre'],['ninos','Chicos'],['bebes','Bebés'],['casa','Casa']]);
-op('fext','checkbox',[['of','Con rebajas'],['ca','Publica cambios'],['tg','Talles grandes'],['gu','Mis guardadas']]);
+op('fext','checkbox',[['of','Con rebajas'],['ca','Publica cambios'],['tg','Talles grandes'],['gu','Mis favoritas']]);
 $('fil').onchange=e=>{const x=e.target,k=x.name.slice(1);if(k==='min')F.min=x.value;else x.checked?F[k].add(x.value):F[k].delete(x.value);pintar()};
 const limpiar=()=>{F.min='';F.niv.clear();F.pub.clear();F.ext.clear();rubro='';calle='';$('cal').value='';$('q').value='';document.querySelectorAll('#fil input').forEach(i=>i.checked=i.type==='radio'&&!i.value);pintar()};
 $('cero').onclick=limpiar;
@@ -152,7 +185,7 @@ $('cua').addEventListener('scroll',()=>{const x=$('cua');if(puestos<fila.length&
 const paso=d=>$('cua').scrollBy({left:d*Math.max(160,$('cua').clientWidth*.75),behavior:'smooth'});$('ant').onclick=()=>paso(-1);$('sig').onclick=()=>paso(1);
 $('cua').onkeydown=e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();paso(e.key==='ArrowRight'?1:-1)}};
 document.addEventListener('click',e=>{const g=e.target.closest('[data-g]'),t=e.target.closest('[data-t]'),i=e.target.id;
- if(g){const k=g.dataset.g;guard.has(k)?guard.delete(k):guard.add(k);try{localStorage.setItem('guardadas',JSON.stringify([...guard]))}catch{}document.querySelectorAll(`[data-g="${CSS.escape(k)}"]`).forEach(b=>b.setAttribute('aria-pressed',guard.has(k)));if(F.ext.has('gu'))pintar()}
+ if(g){const k=g.dataset.g,sale=guard.has(k);leerGuard();sale?guard.delete(k):guard.add(k);if(!sale)window.medirFav?.('guardar');favAviso(k);try{localStorage.setItem('guardadas',JSON.stringify([...guard]))}catch{}favN();if(F.ext.has('gu'))pintar()}
  else if(t){nuestro=true;location.hash='t-'+t.dataset.t}
  else if(i==='cer'||i==='dlg')cerrar();
  else if(i==='mpr')pintar();
@@ -162,6 +195,6 @@ async function arrancar(){try{const [r,m,x]=await Promise.all([fetch('tiendas.js
  for(const t of T)M[t.id]=t;const c={};T.forEach(t=>c[t.calle]=(c[t.calle]||0)+1);chicas=Object.keys(c).filter(k=>c[k]<3);const gr=Object.keys(c).filter(k=>c[k]>2).sort((a,b)=>c[b]-c[a]);
  $('cal').innerHTML='<option value="">Todas las calles</option>'+gr.map(k=>`<option value="${E(k)}">${E(k)} (${T.filter(t=>enCalle(t,k)).length})</option>`).join('')+'<option value="*">Otras calles</option>';
  const ad=med.filter(x=>x.publico==='adulto'&&x.tiendas>=7).sort((a,b)=>a.ars-b.ars),mx=Math.max(...ad.map(x=>x.ars));$('med').innerHTML=ad.map(x=>`<li>${E(tip(x.tipo))}<div><span style="width:${(x.ars/mx*100).toFixed(1)}%"><em>${P(x.ars)}</em></span></div></li>`).join('');
- pintar();ruta()}catch(e){console.error(e);$('cnt').textContent='No se pudieron cargar las tiendas';$('vac').hidden=false;$('vac').textContent='Recargá la página para probar de nuevo.'}}
+ favN();pintar();ruta()}catch(e){console.error(e);$('cnt').textContent='No se pudieron cargar las tiendas';$('vac').hidden=false;$('vac').textContent='Recargá la página para probar de nuevo.'}}
 arrancar();
 }

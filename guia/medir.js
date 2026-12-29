@@ -31,6 +31,7 @@
     if (tipo === 'ficha') ev('ver_tienda', { content_type: 'ficha', content_id: id });
     else if (tipo && tipo !== 'vio' && tipo !== 'toco') ev('tocar_link', { content_type: tipo, content_id: id });
   };
+  window.medirFav = (que) => ev('favoritas', { content_type: que }); // solo que se usaron, nunca qué tiendas
   const mapa = (e) => {
     if (e.type === 'auxclick' && e.button !== 1) return;
     if (e.target.closest?.('#dlg a[href^="https://www.google.com/maps"]') && location.hash.startsWith('#t-')) ev('tocar_link', { content_type: 'mapa', content_id: location.hash.slice(3) });
