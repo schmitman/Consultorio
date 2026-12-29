@@ -26,6 +26,13 @@ Cada cliente entra por `maraschmitman.com/<Nombre>` con su mail; Mara entra por 
 - **Pantallas:** `cliente/` se edita a mano (no lo genera el workflow). `_routes.json` deja la portada, la agenda y los archivos estáticos fuera de las Functions; si se suma una página nueva al sitio, conviene agregarla ahí.
 - **Pruebas:** `node --test scripts/cliente.test.mjs`.
 
+## Tablero interno
+`maraschmitman.com/interno` es el tablero de Mara: panorama, agenda y ficha de cada cliente. Solo entra ella.
+
+- **Ingreso:** tiene su propia aplicación en Cloudflare Access (cubre `/interno` y `/api/interno`), con su propia audiencia en la variable `ACCESS_AUD_INTERNO`. El ingreso de los clientes no sirve acá. `functions/interno/[[ruta]].js` y `functions/api/interno.js` validan el token en cada pedido: sin la sesión de Mara no salen ni la página ni los datos, tampoco en `.pages.dev`.
+- **Datos:** tabla `interno` de la base `DB_CLIENTES` (`scripts/interno-schema.sql`). **Nunca van a este repo.** Las personas, la agenda y el resumen están en la clave `base`; el resto lo carga Mara desde la página.
+- **Pruebas:** `node --test scripts/interno.test.mjs`.
+
 ## Guía de tiendas y su contador
 - `guia/`: la guía de tiendas de avellanedaynazca.com.ar (se genera afuera de este repo; no se edita a mano). La publica un proyecto aparte de Cloudflare Pages, `guia-avellaneda`, con `guia` como carpeta raíz y su propia función en `guia/functions/`.
 - `avellaneda/`: solo pasa a la dirección nueva y lleva las tiendas guardadas. `functions/avellaneda/contar.js` queda para quien tenga la página vieja abierta.
