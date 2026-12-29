@@ -86,7 +86,7 @@ main{padding-block:26px 40px}
 .lz a{display:block;min-height:58px;padding:8px 0;text-decoration:none}.lz a small{display:block}.lz a:hover b{text-decoration:underline;text-underline-offset:3px}
 .otx{margin-top:16px;font-size:15.5px}
 .barra{display:flex;gap:10px;align-items:center;flex-wrap:wrap;position:sticky;top:0;background:var(--bg);z-index:5;padding-block:10px;border-bottom:1px solid var(--linea)}
-.barra h2{font-size:22px;flex:1 1 100px;white-space:nowrap}
+.barra h2{font-size:22px;flex:1 1 auto;white-space:nowrap}
 .sel{min-height:44px;border:1.5px solid var(--linea);background:var(--papel);border-radius:10px;padding:0 10px;max-width:100%}
 #abre{min-height:44px;border:1.5px solid var(--ink);background:var(--papel);border-radius:10px;padding:0 14px;font-weight:700}
 .fil{display:none;flex-direction:column;gap:18px;padding:16px;border:1.5px solid var(--linea);border-radius:14px}
@@ -222,9 +222,10 @@ dl{margin:0;display:grid;grid-template-columns:112px minmax(0,1fr);gap:9px 12px;
   <div><h3>Dos vidrieras más</h3><p><a href="https://www.modatex.com.ar/">Modatex</a> junta marcas mayoristas de la zona. Según su ayuda, de viernes a domingo bajan los mínimos para que se pueda comprar como minorista.</p><p><a href="https://www.avellanedaauntoque.com/">Avellaneda a un Toque</a> tiene un filtro “Vende por menor”. El pago y la entrega se arreglan con cada local.</p></div>
   <div><h3>Antes de pagar</h3><p>Mirá si hay cambios: muchas tiendas de la zona no cambian, o solo por falla. Fijate si el descuento es por transferencia, porque ese pago es más difícil de reclamar. Y si es la primera vez, empezá con un pedido chico.</p></div>
   <div><h3>Qué es esto</h3><p>Una guía independiente, hecha con lo que publican las tiendas, mapas y notas de prensa. Ninguna tienda pagó por estar. Tampoco están todas: la zona tenía unos 7.000 locales en diciembre de 2024, según BAE Negocios en una nota de <a href="https://www.canal26.com/historia/2026/12/13/paso-de-tener-casas-bajas-y-talleres-familiares-a-reunir-7000-locales-en-80-manzanas-la-historia-detras-del-fenomeno-de-la-avenida-avellaneda/">Canal 26</a>, y no sabemos cuántos venden online. Los locales están dibujados: no son sus fachadas ni sus logos.</p></div>
-  <div><h3>Tus datos</h3><p>No hace falta cuenta y no hay publicidad. Las tiendas que guardás quedan en tu dispositivo.</p><p>No guardamos lo que buscás: la búsqueda se hace en tu navegador.</p><p>La página está alojada en Cloudflare, que puede registrar las visitas.</p></div>
+  <div><h3>Tus datos</h3><p>No hace falta cuenta y no hay publicidad. Las tiendas que guardás quedan en tu dispositivo.</p><p>No guardamos lo que buscás: la búsqueda se hace en tu navegador.</p><p>Contamos cuántas veces se ve cada tienda y cuántas se tocan sus links. Son totales por día, sin cookies y sin registrar quién fue, y podemos compartirlos con las tiendas. Tu navegador anota qué ya se contó hoy para no sumarte dos veces.</p><p>La página está alojada en Cloudflare, que puede registrar las visitas.</p></div>
  </div></div></section>
 <dialog id="dlg" aria-labelledby="dtit"></dialog>
+<script src="contar.js" defer></script>
 <script src="app.js" defer></script>
 </body>
 </html>

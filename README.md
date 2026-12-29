@@ -26,5 +26,11 @@ Cada cliente entra por `maraschmitman.com/<Nombre>` con su mail; Mara entra por 
 - **Pantallas:** `cliente/` se edita a mano (no lo genera el workflow). `_routes.json` deja la portada, la agenda y los archivos estáticos fuera de las Functions; si se suma una página nueva al sitio, conviene agregarla ahí.
 - **Pruebas:** `node --test scripts/cliente.test.mjs`.
 
+## Guía de tiendas y su contador
+- `avellaneda/`: guía de tiendas (se genera afuera de este repo; no se edita a mano).
+- **Contador:** la guía avisa a `POST /avellaneda/contar` (`functions/avellaneda/contar.js`), que suma totales por día y por tienda en la base D1 con binding `DB_GUIA` (`scripts/guia-schema.sql`). No guarda datos de quien visita. Sin la base, no hace nada.
+- **Panel:** `/cliente/guia/`, solo para Mara, detrás de Cloudflare Access. Los números no están en este repo.
+- **Pruebas:** `node --test scripts/guia.test.mjs`.
+
 ## Contenido
 Textos, programas, preguntas frecuentes y prensa viven en `nuevodiseno-src/src/content.ts`.
