@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="es-AR" data-v="cac7240c">
+<html lang="es-AR" data-v="618b460f">
 <head>
 <meta charset="utf-8">
 <title>Guía Avellaneda y Nazca: tiendas de ropa de Flores</title>
@@ -38,7 +38,7 @@ form{margin-top:18px;max-width:760px}
 .caja .x{width:40px;border:0;background:none;font-size:22px;color:var(--sua)}
 .ej{gap:8px;margin-top:10px;padding-block:3px}
 .ej button{min-height:40px;border:1.5px solid var(--ink);background:transparent;border-radius:20px;padding:0 14px;font-size:15px}
-.ej button:hover{background:var(--papel)}
+@media(hover:hover){.ej button:hover{background:var(--papel)}}
 .nota{font-size:14px;margin-top:8px}
 
 .calles{display:flex;align-items:center;gap:12px;margin-top:22px;flex-wrap:wrap}
@@ -79,8 +79,8 @@ main{padding-block:26px 40px}
 .rub{gap:4px;margin-inline:calc(-1*max(16px,4vw));padding-inline:max(16px,4vw);padding-block:4px 10px}
 .rub button{width:86px;border:0;background:none;border-radius:12px;padding:8px 4px 7px;font-size:14px;line-height:1.15;display:flex;flex-direction:column;align-items:center;gap:5px}
 .rub svg{width:42px;height:42px;color:var(--c)}
-.rub button:hover{background:var(--hueco)}
-.rub [aria-pressed=true]{background:var(--ink);color:var(--bg)}
+@media(hover:hover){.rub button:hover{background:var(--hueco)}}
+.rub button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
 .rub [aria-pressed=true] svg{color:color-mix(in srgb,var(--c),light-dark(#fff,#000) 25%)}
 .cols{display:grid;grid-template-columns:minmax(0,1fr);gap:18px;margin-top:8px}
 .lz a{display:block;min-height:58px;padding:8px 0;text-decoration:none}.lz a small{display:block}.lz a:hover b{text-decoration:underline;text-underline-offset:3px}
@@ -128,7 +128,7 @@ fieldset{border:0;padding:0;margin:0}legend{font-weight:700;padding:0;margin-bot
 .vis button:focus-visible{outline-offset:-5px}
 .abc{position:sticky;top:var(--bh,65px);z-index:4;background:var(--bg);border-bottom:1px solid var(--linea);padding-block:6px;gap:2px}
 .abc button{width:42px;height:44px;border:0;background:none;border-radius:9px;font:800 19px/1 Sansita,Chivo,sans-serif}
-.abc button:hover{background:var(--hueco)}.abc [aria-current=true]{background:var(--cartel);color:var(--tinta)}
+@media(hover:hover){.abc button:hover{background:var(--hueco)}}.abc button[aria-current=true]{background:var(--cartel);color:var(--tinta)}
 .lz{scroll-margin-top:calc(var(--bh,65px) + 58px);padding-top:18px}
 .lz h3{font-size:30px;color:var(--rojo)}
 .lz ul{display:grid;grid-template-columns:minmax(0,1fr);column-gap:28px;margin-top:4px}
@@ -159,7 +159,7 @@ dl{margin:0;display:grid;grid-template-columns:112px minmax(0,1fr);gap:9px 12px;
 #bicd{width:min(440px,calc(100% - 28px));height:fit-content;max-height:calc(100dvh - 28px);margin:auto;border-radius:16px;border:2px solid var(--ink);padding:20px}#bicd h2{font-size:26px}#bicd form{margin-top:12px}#bicd p{margin-top:10px}#bicd .sd,#bics{font-size:15px}#bics{font-weight:700}
 #bicd textarea{display:block;width:100%;min-height:112px;margin-top:6px;font:inherit;color:inherit;background:var(--papel);border:2px solid var(--ink);border-radius:10px;padding:10px;resize:vertical}#bica{font-weight:700}.bib{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}.bib .no{min-height:46px;padding:0 18px;border-radius:10px;border:2px solid var(--ink);background:var(--papel);font-weight:700}#bicd .web{position:absolute;left:-9999px}
 .leer{padding-bottom:96px!important}
-header .an{position:relative}.fav{display:flex;align-items:center;gap:8px;min-height:46px;margin:0 0 14px auto;padding:0 16px 0 13px;border:2px solid var(--ink);border-radius:23px;background:var(--papel);font-weight:700}.fav[hidden]{display:flex!important;visibility:hidden}.fav svg{width:22px;height:22px;fill:var(--rojo)}.fav b{min-width:24px;padding:1px 7px;border-radius:12px;background:var(--rojo);color:light-dark(#fff,#1b1a1f);font-size:14px;text-align:center}.fav:hover{background:var(--cartel);color:var(--tinta)}
+header .an{position:relative}.fav{display:flex;align-items:center;gap:8px;min-height:46px;margin:0 0 14px auto;padding:0 16px 0 13px;border:2px solid var(--ink);border-radius:23px;background:var(--papel);font-weight:700}.fav[hidden]{display:flex!important;visibility:hidden}.fav svg{width:22px;height:22px;fill:var(--rojo)}.fav b{min-width:24px;padding:1px 7px;border-radius:12px;background:var(--rojo);color:light-dark(#fff,#1b1a1f);font-size:14px;text-align:center}@media(hover:hover){.fav:hover{background:var(--cartel);color:var(--tinta)}}
 .favh{padding-right:104px}.favp p{margin-top:10px}.favp .bib{margin-bottom:6px}.favm{font-weight:700}#favl{display:grid;gap:14px;margin-top:20px}#favl h3{margin:0;font-size:21px}#favl .lnk{margin-top:12px}.t .car{padding-bottom:0;border-bottom:4px solid var(--cartel)}#favu{width:100%;margin-top:10px;padding:11px;border:2px solid var(--ink);border-radius:10px;background:var(--papel)}
 .favt{position:fixed;z-index:7;left:14px;right:80px;bottom:calc(16px + env(safe-area-inset-bottom));max-width:380px;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:2px 14px;border-radius:12px;background:#16161a;color:#fff;box-shadow:0 0 0 2px #fff}.favt button{min-height:46px;padding:0 6px;border:0;background:none;color:#ffe14d;font-weight:700;text-decoration:underline;text-underline-offset:3px}
 @media(min-width:760px){.fav{position:absolute;top:0;right:max(16px,4vw);margin:0}}
@@ -174,7 +174,7 @@ header .an{position:relative}.fav{display:flex;align-items:center;gap:8px;min-he
 .esc li{padding:3px 0}.esc .pr{display:inline-block;width:66px}
 @media(min-width:760px){.lz ul{grid-template-columns:repeat(2,minmax(0,1fr))}.lista{grid-template-columns:repeat(2,minmax(0,1fr))}.loc{--w:176px}}
 @media(min-width:1000px){.cols{grid-template-columns:270px minmax(0,1fr);gap:28px}.fil,.fil.on{display:flex;align-self:start;position:sticky;top:12px;max-height:calc(100dvh - 24px);overflow:auto}#abre{display:none}.rub{flex-wrap:wrap;overflow:visible}.leer .an>h2{max-width:none}}
-@media(max-width:600px){.barra .sel{flex:0 1 152px;width:152px}}
+.barra .sel{flex:0 1 auto;width:auto}
 @media(max-width:420px){.bot{padding:0 13px}.med li{grid-template-columns:108px minmax(0,1fr)}.t{grid-template-columns:64px minmax(0,1fr)}.t .mini svg{width:44px}}
 </style>
 </head>
