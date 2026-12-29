@@ -7,3 +7,13 @@ CREATE TABLE IF NOT EXISTS conteo (
   n INTEGER NOT NULL,
   PRIMARY KEY (dia, tienda, tipo)
 ) WITHOUT ROWID;
+
+-- Avisos de errores que dejan desde el bichito de la guía. Solo lo que escriben: no hay IP, mail ni nada que diga quién fue.
+CREATE TABLE IF NOT EXISTS avisos (
+  id INTEGER PRIMARY KEY,
+  cuando TEXT NOT NULL,                -- fecha y hora en UTC
+  texto TEXT NOT NULL,                 -- hasta 600 caracteres
+  parte TEXT NOT NULL,                 -- tarjetas, lista, mapa, ficha
+  tienda TEXT NOT NULL,                -- id de la tienda abierta, o vacío
+  equipo TEXT NOT NULL                 -- por ejemplo "Chrome en Android, pantalla de 390"
+);

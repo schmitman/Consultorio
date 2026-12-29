@@ -153,6 +153,11 @@ dl{margin:0;display:grid;grid-template-columns:112px minmax(0,1fr);gap:9px 12px;
 .pl b{font-variant-numeric:tabular-nums}.pl small{grid-column:1/-1;color:var(--sua);font-size:14px}
 .of li{margin-top:2px}
 
+.bic{position:fixed;z-index:6;right:max(14px,env(safe-area-inset-right));bottom:calc(14px + env(safe-area-inset-bottom));width:54px;height:54px;border-radius:50%;border:2px solid var(--tinta);background:var(--cartel);display:grid;place-items:center;padding:0}.bic svg{width:34px;height:34px}.bic:hover svg{transform:rotate(-12deg)}
+.bil{display:inline-flex;align-items:center;gap:8px;min-height:44px;border:0;background:none;padding:0;font-weight:700;text-decoration:underline;text-underline-offset:3px;text-align:left}.bil svg{flex:none;width:28px;height:28px;background:#ffe14d;border-radius:50%;padding:3px;box-sizing:content-box}
+#bicd{width:min(440px,calc(100% - 28px));height:fit-content;max-height:calc(100dvh - 28px);margin:auto;border-radius:16px;border:2px solid var(--ink);padding:20px}#bicd h2{font-size:26px}#bicd form{margin-top:12px}#bicd p{margin-top:10px}#bicd .sd,#bics{font-size:15px}#bics{font-weight:700}
+#bicd textarea{display:block;width:100%;min-height:112px;margin-top:6px;font:inherit;color:inherit;background:var(--papel);border:2px solid var(--ink);border-radius:10px;padding:10px;resize:vertical}#bica{font-weight:700}.bib{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}.bib .no{min-height:46px;padding:0 18px;border-radius:10px;border:2px solid var(--ink);background:var(--papel);font-weight:700}#bicd .web{position:absolute;left:-9999px}
+.leer{padding-bottom:96px!important}
 .leer{background:light-dark(#c9ecfb,#241e45);padding-block:clamp(30px,5vw,56px)}
 .leer h2{font-size:clamp(27px,3.6vw,36px)}
 .g3{display:grid;gap:26px 40px;margin-top:20px}
@@ -202,7 +207,7 @@ dl{margin:0;display:grid;grid-template-columns:112px minmax(0,1fr);gap:9px 12px;
    <div class="vis" role="group" aria-label="Cómo ver las tiendas"><button id="vta" aria-pressed="true">Tarjetas</button><button id="vaz" aria-pressed="false">Lista A a Z</button><button id="vma" aria-pressed="false">Mapa</button></div>
    <div class="barra" id="bar"><h2 id="cnt" aria-live="polite">Cargando tiendas…</h2><button class="lk" id="tcal" hidden>Ver todas las calles</button><button id="abre" aria-expanded="false" aria-controls="fil">Filtros</button><label class="sr" for="ord">Ordenar</label><select class="sel" id="ord"><option value="min">Primero sin mínimo</option><option value="bar">Más baratas</option><option value="car">Más caras</option><option value="nom">Por nombre</option></select></div>
    <div class="lista" id="lis" style="margin-top:14px"></div>
-   <div id="mpc" hidden><div class="mapa" id="mp" role="region" aria-label="Mapa de las tiendas"></div><p class="otx" id="mpt">Los números juntan locales cercanos: tocalos para acercarte. Tocá un local para ver su ficha.</p></div>
+   <div id="mpc" hidden><div class="mapa" id="mp" role="region" aria-label="Mapa de las tiendas"></div><p class="otx" id="mpt">Los números juntan locales cercanos: tocalos para acercarte. Tocá un local para ver su ficha.</p><button type="button" class="bil" data-bic><svg viewBox="0 0 32 32" aria-hidden="true"><g fill="none" stroke="#1b1a1f" stroke-width="2" stroke-linecap="round"><path d="M13 7.5 10.5 4M19 7.5 21.5 4M7.5 14 3.5 12M6.5 19H2.500M7.5 24l-3.5 2.500M24.5 14l4-2M25.5 19h4M24.5 24l3.5 2.5"/></g><path d="M10 11a6 5.5 0 0 1 12 0z" fill="#1b1a1f"/><ellipse cx="16" cy="19" rx="9.5" ry="10" fill="#cf1b37" stroke="#1b1a1f" stroke-width="2"/><path d="M16 9.500V29" stroke="#1b1a1f" stroke-width="2"/><g fill="#1b1a1f"><circle cx="11.5" cy="15.5" r="1.9"/><circle cx="20.5" cy="15.5" r="1.9"/><circle cx="11.5" cy="22" r="1.9"/><circle cx="20.5" cy="22" r="1.9"/></g></svg><span>Avisar un error del mapa</span></button></div>
    <button class="mas" id="mas" hidden></button>
    <div class="scroll abc" id="abc" role="group" aria-label="Ir a una letra" hidden></div>
    <p class="otx" id="otx" hidden></p>
@@ -222,11 +227,22 @@ dl{margin:0;display:grid;grid-template-columns:112px minmax(0,1fr);gap:9px 12px;
   <div><h3>Dos vidrieras más</h3><p><a href="https://www.modatex.com.ar/">Modatex</a> junta marcas mayoristas de la zona. Según su ayuda, de viernes a domingo bajan los mínimos para que se pueda comprar como minorista.</p><p><a href="https://www.avellanedaauntoque.com/">Avellaneda a un Toque</a> tiene un filtro “Vende por menor”. El pago y la entrega se arreglan con cada local.</p></div>
   <div><h3>Antes de pagar</h3><p>Mirá si hay cambios: muchas tiendas de la zona no cambian, o solo por falla. Fijate si el descuento es por transferencia, porque ese pago es más difícil de reclamar. Y si es la primera vez, empezá con un pedido chico.</p></div>
   <div><h3>Qué es esto</h3><p>Una guía independiente, hecha con lo que publican las tiendas, mapas y notas de prensa. Ninguna tienda pagó por estar. Tampoco están todas: la zona tenía unos 7.000 locales en diciembre de 2024, según BAE Negocios en una nota de <a href="https://www.canal26.com/historia/2026/12/13/paso-de-tener-casas-bajas-y-talleres-familiares-a-reunir-7000-locales-en-80-manzanas-la-historia-detras-del-fenomeno-de-la-avenida-avellaneda/">Canal 26</a>, y no sabemos cuántos venden online. Los locales están dibujados: no son sus fachadas ni sus logos.</p></div>
-  <div><h3>Tus datos</h3><p>No hace falta cuenta y no hay publicidad. Las tiendas que guardás quedan en tu dispositivo.</p><p>No guardamos lo que buscás: la búsqueda se hace en tu navegador.</p><p>Contamos cuántas veces se ve cada tienda y cuántas se tocan sus links. Son totales por día, sin cookies y sin registrar quién fue, y podemos compartirlos con las tiendas. Tu navegador anota qué ya se contó hoy para no sumarte dos veces.</p><p>La página está alojada en Cloudflare, que puede registrar las visitas.</p></div>
+  <div><h3>Tus datos</h3><p>No hace falta cuenta y no hay publicidad. Las tiendas que guardás quedan en tu dispositivo.</p><p>No guardamos lo que buscás: la búsqueda se hace en tu navegador.</p><p>Contamos cuántas veces se ve cada tienda y cuántas se tocan sus links. Son totales por día, sin cookies y sin registrar quién fue, y podemos compartirlos con las tiendas. Tu navegador anota qué ya se contó hoy para no sumarte dos veces.</p><p>Si avisás un error con el bichito, guardamos lo que escribiste, el día y la hora, la parte de la guía, tu navegador y el tamaño de la pantalla. No sabemos quién fue.</p><p>La página está alojada en Cloudflare, que puede registrar las visitas.</p></div>
  </div></div></section>
 <dialog id="dlg" aria-labelledby="dtit"></dialog>
+<button type="button" class="bic" id="bic" data-bic aria-label="Avisar un error" title="Avisar un error" hidden><svg viewBox="0 0 32 32" aria-hidden="true"><g fill="none" stroke="#1b1a1f" stroke-width="2" stroke-linecap="round"><path d="M13 7.5 10.5 4M19 7.5 21.5 4M7.5 14 3.5 12M6.5 19H2.500M7.5 24l-3.5 2.500M24.5 14l4-2M25.5 19h4M24.5 24l3.5 2.5"/></g><path d="M10 11a6 5.5 0 0 1 12 0z" fill="#1b1a1f"/><ellipse cx="16" cy="19" rx="9.5" ry="10" fill="#cf1b37" stroke="#1b1a1f" stroke-width="2"/><path d="M16 9.500V29" stroke="#1b1a1f" stroke-width="2"/><g fill="#1b1a1f"><circle cx="11.5" cy="15.5" r="1.9"/><circle cx="20.5" cy="15.5" r="1.9"/><circle cx="11.5" cy="22" r="1.9"/><circle cx="20.5" cy="22" r="1.9"/></g></svg></button>
+<dialog id="bicd" aria-labelledby="bict"><h2 id="bict">Avisar un error</h2>
+<form id="bicf" novalidate><p id="bics" hidden></p>
+<label for="bicx"><b>¿Qué no anduvo?</b></label><textarea id="bicx" name="texto" maxlength="600" placeholder="Toqué el mapa y no pasó nada"></textarea>
+<div class="web" aria-hidden="true"><label>No completar<input name="web" tabindex="-1" autocomplete="off"></label></div>
+<p id="bica" role="status" hidden></p>
+<p class="sd">También sirve si una tienda tiene un dato mal. Nos llega tu texto, la parte de la guía que estabas mirando, tu navegador y el tamaño de la pantalla. No pongas tu nombre, tu teléfono ni tu mail.</p>
+<div class="bib"><button class="bot">Enviar</button><button type="button" class="no" data-bicx>Cerrar</button></div></form>
+<div id="bicg" hidden><p>Gracias, ya nos llegó. No te vamos a poder contestar, porque no guardamos quién lo mandó.</p><div class="bib"><button type="button" class="bot" data-bicx>Volver a la guía</button></div></div></dialog>
+
 <script src="mudanza.js?v=f2c14b03" defer></script>
 <script src="contar.js?v=604fbf33" defer></script>
-<script src="app.js?v=0b7e79a2" defer></script>
+<script src="bichito.js?v=bb9da449" defer></script>
+<script src="app.js?v=db081577" defer></script>
 </body>
 </html>

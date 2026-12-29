@@ -1,1 +1,1 @@
-{ "version": 1, "include": ["/contar"], "exclude": [] }
+{ "version": 1, "include": ["/contar", "/avisar"], "exclude": [] }
