@@ -42,7 +42,7 @@
     const suma = (k) => datos.tiendas.reduce((a, t) => a + (t[k] || 0), 0);
     $('#falla').hidden = true; $('#todo').hidden = false;
     $('#desde').textContent = datos.desde ? `Se cuenta desde el ${datos.desde.split('-').reverse().map(Number).join('/')}.` : 'Todavía no hay nada contado.';
-    $('#total').innerHTML = `${G.titulo} tuvo <b>${N(datos.visitas)}</b> visitas. Hubo <b>${N(suma('toco'))}</b> ${suma('toco') === 1 ? 'pase' : 'pases'} a una tienda, repartidos entre ${N(datos.tiendas.filter((t) => t.toco).length)} de las ${N(datos.total)}.${datos.otra === undefined ? '' : ` Además, hubo <b>${N(datos.otra)}</b> ${datos.otra === 1 ? 'toque' : 'toques'} al botón de la guía de ${G.otra}${G.nota}.`}`;
+    $('#total').innerHTML = `${G.titulo} tuvo <b>${N(datos.visitas)}</b> ${datos.visitas === 1 ? 'visita' : 'visitas'}. Hubo <b>${N(suma('toco'))}</b> ${suma('toco') === 1 ? 'pase' : 'pases'} a una tienda, en ${N(datos.tiendas.filter((t) => t.toco).length)} de las ${N(datos.total)}.${datos.otra === undefined ? '' : ` Además, hubo <b>${N(datos.otra)}</b> ${datos.otra === 1 ? 'toque' : 'toques'} al botón de la guía de ${G.otra}${G.nota}.`}`;
     const l = datos.tiendas.filter((t) => plano(t.nombre).includes(q))
       .sort((a, b) => (o === 'nombre' ? 0 : (b[o] || 0) - (a[o] || 0) || (b.vio || 0) - (a.vio || 0)) || a.nombre.localeCompare(b.nombre, 'es'));
     $('#filas').innerHTML = l.slice(0, tope).map((t) => {
