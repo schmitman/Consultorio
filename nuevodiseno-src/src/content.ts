@@ -21,8 +21,20 @@ export const AGENDA = {
 export const CTA_AGENDAR = {
   href: '/agendar/',
   boton: 'Agendar el diagnóstico →',
-  texto: 'En el Diagnóstico 1 a 1 te llevás un plan de acción concreto para tu búsqueda laboral remota.',
-  detalle: '1 encuentro de 60 min + devolución escrita. Sesión paga.',
+  texto: 'En el Diagnóstico 1 a 1 te llevás un plan de acción concreto para tu búsqueda laboral.',
+  detalle: '1 encuentro de 60 min + informe en PDF, sitio propio e instrucciones para tu IA. Sesión paga.',
+};
+
+// Lo que recibe cada persona con el Diagnóstico 1 a 1 (lista validada por Mara el 30/12/2026). Se muestra en Agendar.
+export const RECIBE = {
+  items: [
+    { t: 'Una hora de charla', d: 'Por videollamada, a solas conmigo.' },
+    { t: 'Un informe en PDF', d: 'Dónde estás hoy, cómo pensás tu trabajo, cómo mostrarte y un plan para los próximos 30 días.' },
+    { t: 'Un sitio propio', d: 'Para trabajar tu búsqueda, con tus tareas, posiciones para mirar, a quién escribirle y tu presentación de un minuto.' },
+    { t: 'Instrucciones personalizadas para tu IA', d: 'Las cargás en Claude, ChatGPT o Gemini y seguís buscando desde ahí.' },
+  ],
+  plazo: 'El informe no es instantáneo. Necesito estudiar lo que hablamos, revisarlo y volver a pensarlo, y eso lleva como mínimo 24 horas; según el caso, puede llevar más.',
+  descuento: 'Si después elegís el programa integral, lo que pagaste por el diagnóstico se descuenta del total, siempre que te anotes dentro de los 30 días de la charla.',
 };
 
 const BODY = 'Hola Mara,\n\nTe cuento mi situación:\n\n\nMi LinkedIn o CV:\n';
@@ -73,7 +85,7 @@ export const CAMINOS = {
 export type Mode = 'individual' | 'grupal';
 // precio: solo los formatos 1 a 1 (los grupales se cotizan cuando se arma el grupo)
 export const PROGRAMAS: { num: string; mode: Mode; pill: string; title: string; meta: string; who: string; subject: string; precio?: string }[] = [
-  { num: '01 / 1 a 1', mode: 'individual', pill: 'Ambos caminos', title: 'Diagnóstico 1 a 1: calibración y posicionamiento', meta: '1 encuentro de 60 min + devolución escrita', who: 'Personas que necesitan un diagnóstico honesto y un plan de acción rápido.', subject: 'Consulta: diagnóstico 1 a 1', precio: '$165.000 ARS' },
+  { num: '01 / 1 a 1', mode: 'individual', pill: 'Ambos caminos', title: 'Diagnóstico 1 a 1: calibración y posicionamiento', meta: '1 encuentro de 60 min + informe en PDF, sitio propio e instrucciones para tu IA', who: 'Personas que necesitan un diagnóstico honesto y un plan de acción rápido.', subject: 'Consulta: diagnóstico 1 a 1', precio: '$165.000 ARS' },
   { num: '02 / 1 a 1', mode: 'individual', pill: 'Cambio de rumbo', title: 'Programa integral 1 a 1: transición estratégica', meta: '4 encuentros individuales en 6 semanas + soporte', who: 'Profesionales en transición de industria o de rol que quieren acompañamiento continuo.', subject: 'Consulta: cambio de rumbo, 1 a 1', precio: '$655.000 ARS' },
   { num: '03 / Grupo de 4 a 6', mode: 'grupal', pill: 'Inserción', title: 'Laboratorio grupal: inserción al mercado', meta: '3 encuentros de 2 horas, cohorte intensiva', who: 'Jóvenes profesionales que aprenden mejor con pares y feedback del grupo.', subject: 'Consulta: laboratorio grupal de inserción' },
   { num: '04 / Grupo de 4 a 6', mode: 'grupal', pill: 'Cambio de rumbo', title: 'Mesa redonda grupal: rediseño y pivot profesional', meta: '4 encuentros quincenales de 2 horas', who: 'Líderes y especialistas con experiencia que quieren contrastar su transición con pares.', subject: 'Consulta: mesa grupal de cambio de rumbo' },
@@ -115,7 +127,8 @@ export const PROGRAM_NAMES: Record<string, string> = {
 export const FAQ = [
   { q: '¿Cómo elijo entre la modalidad individual (1 a 1) y la grupal?', a: 'El 1 a 1 conviene si tu caso necesita confidencialidad, si tiene particularidades de seniority o si querés trabajar a fondo sobre tu CV y tu búsqueda. El grupo de 4 a 6 personas sirve si aprendés viendo cómo otros resuelven lo mismo y querés practicar entrevistas con pares antes de hacerlas en serio. Si no sabés, lo definimos en el primer contacto.' },
   { q: '¿Puedo participar si no trabajo en tecnología ni busco un rol tech?', a: 'Sí. Buena parte de mi experiencia viene de equipos de tecnología, pero los criterios con los que se decide una contratación se parecen bastante entre industrias.' },
-  { q: '¿Cómo coordinamos las sesiones y la agenda?', a: 'Después de leer tu mensaje y tu perfil te respondo por mail con una propuesta de días y horarios. Los grupos arrancan cuando se completa el cupo.' },
+  { q: '¿Cómo coordinamos las sesiones y la agenda?', a: 'El Diagnóstico 1 a 1 se reserva online: elegís día y horario en la agenda y se confirma con el pago. Para el programa integral, después de leer tu mensaje y tu perfil te respondo por mail con una propuesta de días y horarios. Los grupos arrancan cuando se completa el cupo.' },
+  { q: '¿Cuándo recibo el informe del Diagnóstico 1 a 1?', a: RECIBE.plazo },
   { q: '¿Las sesiones son remotas o presenciales?', a: 'Remotas, por videollamada.' },
 ];
 

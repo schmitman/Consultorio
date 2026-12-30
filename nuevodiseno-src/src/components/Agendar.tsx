@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { Copy, Check } from 'lucide-react';
-import { AGENDA, EMAIL, mailto } from '../content';
+import { AGENDA, EMAIL, RECIBE, mailto } from '../content';
 import { track } from '../analytics';
 
 // Página interna para reservar el Diagnóstico 1 a 1: 1) elegir horario en la agenda de Google, 2) transferir al alias, 3) mandar el comprobante.
@@ -40,7 +40,24 @@ export const Agendar: React.FC = () => {
       <main className="max-w-3xl mx-auto px-5 sm:px-10 py-12 lg:py-16">
         <p className="mono">Diagnóstico 1 a 1 · calibración y posicionamiento</p>
         <h1 className="text-5xl sm:text-6xl leading-[1.02] mt-3">Agendá tu <em>diagnóstico</em><span className="dot">.</span></h1>
-        <p className="text-lg text-ink mt-4 max-w-xl">1 encuentro de 60 min + devolución escrita, por videollamada.</p>
+        <p className="text-lg text-ink mt-4 max-w-xl">1 encuentro de 60 min por videollamada, y todo lo que te llevás para seguir.</p>
+
+        <section className="mt-10" aria-labelledby="que-recibis">
+          <h2 id="que-recibis" className="text-3xl sm:text-4xl leading-tight">Qué recibís</h2>
+          <ol className="mt-5 border-b hairline">
+            {RECIBE.items.map((r, i) => (
+              <li key={r.t} className="grid grid-cols-[36px_1fr] gap-x-4 items-baseline py-4 border-t hairline">
+                <span className="font-serif text-3xl leading-none text-muted [font-variant-numeric:lining-nums]" aria-hidden="true">{i + 1}</span>
+                <div>
+                  <h3 className="text-2xl leading-tight">{r.t}</h3>
+                  <p className="text-ink mt-1 max-w-xl">{r.d}</p>
+                </div>
+              </li>
+            ))}
+          </ol>
+          <p className="text-ink mt-5 max-w-xl">{RECIBE.plazo}</p>
+          <p className="text-sm text-muted mt-3 max-w-xl">{RECIBE.descuento}</p>
+        </section>
 
         <Paso n="1" titulo="Elegí día y horario">
           {embebible ? (
