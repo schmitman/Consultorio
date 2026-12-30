@@ -159,7 +159,8 @@ const lista=()=>{const w=N($('q').value).split(/[^a-z0-9]+/).filter(p=>p&&!VAC.h
 return T.filter(t=>(!F.r||t.r.includes(F.r))&&(!o||o.split(' ').includes(t.o))&&(!c||t.c.includes(c))&&(!m||t.m===m||(m!=='nd'&&t.m==='ambos'))&&w.every(p=>t.y.includes(' '+p)||t.x.includes(p)))};
 const pinta=()=>{const l=lista();
 $('rub').innerHTML=Object.entries(R).map(([k,v])=>`<button type="button" data-r="${k}" aria-pressed="${F.r===k}" style="--k:var(--${k})">${icono(k)}${v[0]}</button>`).join('');
-let u;$('cua').innerHTML=[...l].sort(porCalle).map((t,i)=>{const c=t.c[0]||'Sin calle publicada',s=c!==u?`<span class="esq">${E(c)}</span>`:'';u=c;return s+local(t,i)}).join('')||'<p class="nadie">Ningún local con esos filtros.</p>';$('cua').scrollLeft=0;
+const tr=new Map();[...l].sort(porCalle).forEach((t,i)=>{const c=t.c[0]||'Sin calle publicada';tr.set(c,(tr.get(c)||'')+local(t,i))});
+$('cua').innerHTML=[...tr].map(([c,h])=>`<div class="tr"><div class="trc"><span class="esq">${E(c)}</span></div><div class="trl">${h}</div></div>`).join('')||'<p class="nadie">Ningún local con esos filtros.</p>';$('cua').scrollLeft=0;
 $('cnt').textContent=l.length===1?'1 tienda':l.length+' tiendas';
 $('lis').innerHTML=[...l].sort(orden[$('ord').value]).map(ficha).join('')||'<p class="vac">No encontramos nada así entre estas 118. Probá con otra palabra o sacá los filtros.</p>';
 const m=F.v==='ma';$('lis').hidden=m;$('mpc').hidden=!m;$('vma').setAttribute('aria-pressed',m);$('vta').setAttribute('aria-pressed',!m);$('ord').hidden=m;$('mf').innerHTML='';if(m)mostrarMapa(l);

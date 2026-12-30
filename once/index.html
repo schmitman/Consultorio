@@ -44,13 +44,17 @@ h1{font-size:clamp(33px,5.4vw,52px);font-weight:800;max-width:17em}
 .ops{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
 .ops button,.sel{min-height:44px;border:1.5px solid var(--ink);background:var(--papel);border-radius:10px;padding:0 14px;font-weight:700;max-width:100%}
 .ops [aria-pressed=true]{background:var(--ink);color:var(--bg)}
-.cuadra{display:flex;align-items:flex-end;overflow-x:auto;margin-top:20px;padding-inline:max(16px,calc((100vw - 1240px)/2 + 4vw));scroll-snap-type:x proximity;scroll-padding-inline:16px;min-height:236px}
+.cuadra{display:flex;align-items:flex-end;overflow-x:auto;margin-top:20px;padding-inline:max(16px,calc((100vw - 1240px)/2 + 4vw));scroll-snap-type:x proximity;scroll-padding-inline:16px;min-height:285px}
 .loc{flex:none;width:164px;border:0;background:none;padding:0;scroll-snap-align:start;display:block;position:relative}
 .loc svg{display:block;width:164px;height:236px}
 .loc:hover .cart{text-decoration:underline}
 .cart{position:absolute;inset:64px 0 auto;height:44px;display:flex;align-items:center;justify-content:center;text-align:center;font:800 17px/1.02 Sansita,Chivo,sans-serif;color:#fff;padding:2px 6px;overflow-wrap:break-word}
 .cart.lg{font-size:14px}
-.esq{flex:none;align-self:flex-start;background:#16161a;color:#fff;border-radius:5px;box-shadow:0 0 0 2px #fff,0 0 0 3.5px #16161a;font-weight:700;font-size:15px;padding:7px 12px;margin:8px 10px 0 12px;position:sticky;left:8px;z-index:1}
+.tr{flex:none;display:grid;align-content:end}
+/* el cartel no ocupa lugar en la fila y no sale de su calle: así no pisa al de la siguiente */
+.trc{width:0;min-width:100%;padding:8px 0 7px}
+.esq{display:block;width:max-content;max-width:calc(100% - 12px);margin-left:6px;background:#16161a;color:#fff;border-radius:5px;box-shadow:0 0 0 2px #fff,0 0 0 3.5px #16161a;font-weight:700;font-size:14px;line-height:1.2;padding:7px 9px;position:sticky;left:8px;z-index:1}
+.trl{display:flex;align-items:flex-end}
 .nadie{padding:80px 0;font-weight:700}
 .suelo{height:14px;background:var(--vereda);border-bottom:16px solid var(--calle);box-sizing:content-box}
 main{padding-block:30px 44px}
@@ -107,6 +111,6 @@ footer{background:var(--cielo);padding-block:28px 40px}footer .an{display:grid;g
 <h2>Tus datos</h2>
 <p>No hace falta cuenta y no hay publicidad. Lo que buscás no sale de tu navegador. La página está alojada en Cloudflare, que puede registrar las visitas, y las letras las carga Google Fonts.</p>
 <p>Si tu tienda está mal cargada o querés que la saquemos, escribinos a <!--email_off--><a href="mailto:info@avellanedaynazca.com.ar">info@avellanedaynazca.com.ar</a><!--/email_off-->, el mismo mail de la guía de Flores.</p></div></footer>
-<script src="app.js?v=5b1a2c48"></script>
+<script src="app.js?v=6e69350d"></script>
 </body>
 </html>
