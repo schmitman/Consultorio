@@ -122,12 +122,12 @@ export const Programas: React.FC = () => {
               </div>
               <div className="col-start-2 sm:col-start-auto mt-2 sm:mt-0 flex flex-wrap sm:flex-col sm:items-end gap-x-5 gap-y-1">
                 {p.subject === 'Consulta: diagnóstico 1 a 1' && (
-                  <a href={`${import.meta.env.BASE_URL}agendar/`} onClick={() => trackCtaAgendar('programas')} className="text-sm text-ink font-medium whitespace-nowrap underline decoration-1 underline-offset-[5px] decoration-green hover:decoration-ink">Agendar →</a>
+                  <a href={`${import.meta.env.BASE_URL}agendar/`} onClick={() => trackCtaAgendar('programas')} className="inline-flex items-center min-h-[44px] sm:min-h-0 text-sm text-ink font-medium whitespace-nowrap underline decoration-1 underline-offset-[5px] decoration-green hover:decoration-ink">Agendar →</a>
                 )}
                 {p.mode === 'grupal' ? (
-                  <button type="button" onClick={() => abrirBot(p.title)} className="text-sm text-ink font-medium whitespace-nowrap underline decoration-1 underline-offset-[5px] decoration-green hover:decoration-ink text-left">Sumarme a la lista de espera →</button>
+                  <button type="button" onClick={() => abrirBot(p.title)} className="inline-flex items-center min-h-[44px] sm:min-h-0 text-sm text-ink font-medium whitespace-nowrap underline decoration-1 underline-offset-[5px] decoration-green hover:decoration-ink text-left">Sumarme a la lista de espera →</button>
                 ) : (
-                  <a href={mailto(p.subject)} className="text-sm text-rose whitespace-nowrap underline decoration-1 underline-offset-[5px] decoration-ink/35 hover:decoration-rose">Hablemos de este formato ↗</a>
+                  <a href={mailto(p.subject)} className="inline-flex items-center min-h-[44px] sm:min-h-0 text-sm text-rose whitespace-nowrap underline decoration-1 underline-offset-[5px] decoration-ink/35 hover:decoration-rose">Hablemos de este formato ↗</a>
                 )}
               </div>
             </article>
