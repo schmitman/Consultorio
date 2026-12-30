@@ -119,6 +119,7 @@ footer{border-top:1px solid var(--rule);padding:1.5rem 0 3rem;font-size:.9rem;co
  nav .ancho{gap:1.35rem;-webkit-mask:linear-gradient(90deg,#000 88%,transparent);mask:linear-gradient(90deg,#000 88%,transparent);padding-right:3rem}
  .practica>div:first-child{position:sticky;top:53px;background:var(--card);padding:.6rem 0;z-index:2}.reloj{font-size:3.8rem}
  .elegir button,.ficha button{width:100%}
+ .tarea a.chico{display:inline-flex;align-items:center;min-height:44px}.pos h3 a{display:inline-block;padding-block:.35rem}
  .inf td,.inf th{display:block;border:0;padding:.2rem 0}.inf thead{display:none}.inf tr{display:block;border-bottom:1px solid var(--rule);padding:.8rem 0}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
