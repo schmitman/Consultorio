@@ -23,15 +23,15 @@ const filas = (db) => db.sql.prepare('SELECT tienda, tipo, n FROM conteo ORDER B
 
 test('suma por tienda y por tipo', async () => {
   const db = base();
-  assert.equal((await mandar(db, { e: [[A, 'vio'], [A, 'whatsapp'], ['guia', 'visita']] })).status, 204);
+  assert.equal((await mandar(db, { e: [[A, 'vio'], [A, 'whatsapp'], ['guia', 'visita'], ['guia', 'once']] })).status, 204);
   await mandar(db, { e: [[A, 'vio'], [A, 'vio'], [B, 'vio']] });
   const v = Object.fromEntries(filas(db).map((f) => [`${f.tienda} ${f.tipo}`, f.n]));
-  assert.deepEqual(v, { [`${A} vio`]: 2, [`${A} whatsapp`]: 1, [`${B} vio`]: 1, 'guia visita': 1 });
+  assert.deepEqual(v, { [`${A} vio`]: 2, [`${A} whatsapp`]: 1, [`${B} vio`]: 1, 'guia visita': 1, 'guia once': 1 });
 });
 
 test('no entra nada raro', async () => {
   const db = base();
-  await mandar(db, { e: [['no-existe', 'vio'], [A, 'visita'], ['guia', 'vio'], ['__proto__', 'vio'], ['constructor', 'vio'], [A, 'x']] });
+  await mandar(db, { e: [['no-existe', 'vio'], [A, 'visita'], [A, 'once'], ['guia', 'vio'], ['guia', 'toco'], ['__proto__', 'vio'], ['constructor', 'vio'], [A, 'x']] });
   assert.equal((await mandar(db, 'hola')).status, 400);
   assert.equal((await mandar(db, { e: [[A, 1]] })).status, 400);
   assert.equal((await mandar(db, { e: Array(61).fill([A, 'vio']) })).status, 400);
@@ -65,7 +65,7 @@ test('el panel es solo para Mara y respeta el período', async () => {
   const b64 = (x) => Buffer.from(x).toString('base64url');
   const token = async (email) => { const t = `${b64('{"alg":"RS256","kid":"k1"}')}.${b64(JSON.stringify({ iss: EQUIPO, aud: ['a'], email, exp: Date.now() / 1000 + 600 }))}`; return `${t}.${b64(new Uint8Array(await crypto.subtle.sign('RSASSA-PKCS1-v1_5', par.privateKey, new TextEncoder().encode(t))))}`; };
   const db = base(), pone = db.sql.prepare('INSERT INTO conteo VALUES (?, ?, ?, ?)');
-  pone.run(diaAr(), A, 'vio', 3); pone.run(diaAr(-6), A, 'vio', 2); pone.run(diaAr(-7), A, 'vio', 10); pone.run(diaAr(-40), B, 'toco', 1); pone.run(diaAr(), 'guia', 'visita', 5);
+  pone.run(diaAr(), A, 'vio', 3); pone.run(diaAr(-6), A, 'vio', 2); pone.run(diaAr(-7), A, 'vio', 10); pone.run(diaAr(-40), B, 'toco', 1); pone.run(diaAr(), 'guia', 'visita', 5); pone.run(diaAr(), 'guia', 'once', 2);
   const env = { DB_GUIA: db, ACCESS_TEAM_DOMAIN: EQUIPO, ACCESS_AUD: 'a', MARA_EMAILS: 'mara@ejemplo.com' };
   const ver = async (tk, q = '', e = env) => { const r = await onRequestGet({ env: e, request: new Request(`${H}/api/cliente/guia${q}`, { headers: tk ? { 'cf-access-jwt-assertion': tk } : {} }) }); return { s: r.status, d: await r.json(), r }; };
   const mara = await token('mara@ejemplo.com');
@@ -74,7 +74,7 @@ test('el panel es solo para Mara y respeta el período', async () => {
   assert.equal((await ver(mara, '', { ...env, DB_GUIA: undefined })).s, 503);
   const siete = await ver(mara, '?dias=7');
   assert.match(siete.r.headers.get('cache-control'), /no-store/);
-  assert.deepEqual(siete.d.tiendas, [{ nombre: TIENDAS[A], vio: 5 }]); assert.equal(siete.d.visitas, 5); assert.equal(siete.d.desde, diaAr(-40));
+  assert.deepEqual(siete.d.tiendas, [{ nombre: TIENDAS[A], vio: 5 }]); assert.equal(siete.d.visitas, 5); assert.equal(siete.d.once, 2); assert.equal(siete.d.desde, diaAr(-40));
   assert.equal((await ver(mara, '?dias=30')).d.tiendas[0].vio, 15);
   assert.equal((await ver(mara)).d.tiendas.length, 2);
 });

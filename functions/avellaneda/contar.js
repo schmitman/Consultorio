@@ -2,7 +2,7 @@
 // Suma totales por día y por tienda. No guarda IP, navegador, cookies ni nada de quien visita.
 // Sin la base (binding DB_GUIA) no hace nada: la guía funciona igual.
 
-import { GUIA, TIPOS, diaAr } from '../_lib/conteo.js';
+import { GUIA, DE_GUIA, TIPOS, diaAr } from '../_lib/conteo.js';
 import { TIENDAS } from '../_lib/tiendas-guia.js';
 
 const MAX_LARGO = 4000;
@@ -19,7 +19,7 @@ export function limpiar(crudo) {
     if (!Array.isArray(x)) return null;
     const [tienda, tipo] = x;
     if (typeof tienda !== 'string' || typeof tipo !== 'string') return null;
-    const vale = tienda === GUIA ? tipo === 'visita' : Object.hasOwn(TIENDAS, tienda) && TIPOS.includes(tipo);
+    const vale = tienda === GUIA ? DE_GUIA.includes(tipo) : Object.hasOwn(TIENDAS, tienda) && TIPOS.includes(tipo);
     if (vale) vistos.set(`${tienda} ${tipo}`, [tienda, tipo]);
   }
   return [...vistos.values()];

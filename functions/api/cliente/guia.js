@@ -18,13 +18,13 @@ export async function onRequestGet({ request, env }) {
   try {
     const { results } = await env.DB_GUIA.prepare('SELECT tienda, tipo, SUM(n) AS n FROM conteo WHERE dia >= ? GROUP BY tienda, tipo').bind(desde).all();
     const primero = await env.DB_GUIA.prepare('SELECT MIN(dia) AS dia FROM conteo').first();
-    let visitas = 0;
+    let visitas = 0, once = 0;
     const tiendas = {};
     for (const { tienda, tipo, n } of results) {
-      if (tienda === GUIA) visitas = n;
+      if (tienda === GUIA) { if (tipo === 'visita') visitas = n; else if (tipo === 'once') once = n; }
       else (tiendas[tienda] ??= { nombre: TIENDAS[tienda] || tienda })[tipo] = n;
     }
-    return responder({ ok: true, desde: primero?.dia || null, visitas, total: Object.keys(TIENDAS).length, tiendas: Object.values(tiendas) });
+    return responder({ ok: true, desde: primero?.dia || null, visitas, once, total: Object.keys(TIENDAS).length, tiendas: Object.values(tiendas) });
   } catch {
     console.error(JSON.stringify({ event: 'guia_panel' }));
     return responder({ ok: false, error: 'interno' }, 500);

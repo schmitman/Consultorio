@@ -24,7 +24,7 @@
 <p id="nada" class="chico" hidden></p><button type="button" class="mas" id="mas" hidden>Ver más</button></div>
 <section class="nota"><h2>Cómo leer esto</h2>
 <p><b>La vieron:</b> su tarjeta estuvo al menos un segundo en la pantalla, o abrieron su ficha. <b>Tocaron un link:</b> fueron a su WhatsApp, su web o sus redes.</p>
-<p>Cada celular o computadora suma una vez por día en cada tienda. Si la misma persona vuelve mañana, suma de nuevo.</p>
+<p>Cada celular o computadora suma una vez por día en cada tienda, y una vez por día en el botón de Once. Si la misma persona vuelve mañana, suma de nuevo.</p>
 <p>Tocar WhatsApp no quiere decir que haya escrito ni comprado. Tampoco se sabe si alguien fue al local después de ver la guía.</p></section>`;
 
   function pintar() {
@@ -34,7 +34,7 @@
     const suma = (k) => datos.tiendas.reduce((a, t) => a + (t[k] || 0), 0);
     $('#falla').hidden = true; $('#todo').hidden = false;
     $('#desde').textContent = datos.desde ? `Se cuenta desde el ${datos.desde.split('-').reverse().map(Number).join('/')}.` : 'Todavía no hay nada contado.';
-    $('#total').innerHTML = `La guía tuvo <b>${N(datos.visitas)}</b> visitas. Hubo <b>${N(suma('toco'))}</b> pases a una tienda, repartidos entre ${N(datos.tiendas.filter((t) => t.toco).length)} de las ${N(datos.total)}.`;
+    $('#total').innerHTML = `La guía tuvo <b>${N(datos.visitas)}</b> visitas. Hubo <b>${N(suma('toco'))}</b> pases a una tienda, repartidos entre ${N(datos.tiendas.filter((t) => t.toco).length)} de las ${N(datos.total)}.${datos.once === undefined ? '' : ` Además, hubo <b>${N(datos.once)}</b> ${datos.once === 1 ? 'toque' : 'toques'} al botón de la guía de Once, que se cuentan desde el 30/12/2026.`}`;
     const l = datos.tiendas.filter((t) => plano(t.nombre).includes(q))
       .sort((a, b) => (o === 'nombre' ? 0 : (b[o] || 0) - (a[o] || 0) || (b.vio || 0) - (a.vio || 0)) || a.nombre.localeCompare(b.nombre, 'es'));
     $('#filas').innerHTML = l.slice(0, tope).map((t) => {

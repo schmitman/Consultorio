@@ -23,7 +23,9 @@
 
   sumar('guia', 'visita');
   const tocar = e => {
-    const a = e.target.closest?.('a[data-c]'); if (!a || e.type === 'auxclick' && e.button !== 1) return;
+    if (e.type === 'auxclick' && e.button !== 1) return;
+    if (e.target.closest?.('#once')) { sumar('guia', 'once'); mandar(); return; } // botón a la guía de Once: aparte de los toques a tiendas
+    const a = e.target.closest?.('a[data-c]'); if (!a) return;
     const [id, tipo] = a.dataset.c.split(' '); contar(id, 'toco'); contar(id, tipo); mandar();
   };
   addEventListener('click', tocar, true); addEventListener('auxclick', tocar, true);

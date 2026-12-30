@@ -1,5 +1,6 @@
 // Lo común al contador de la guía de tiendas y a su panel.
 export const GUIA = 'guia';
+export const DE_GUIA = ['visita', 'once']; // lo que se cuenta de la página entera: visitas y toques al botón de la guía de Once
 export const TIPOS = ['vio', 'ficha', 'toco', 'whatsapp', 'web', 'instagram', 'otro'];
 
 // Día en Argentina (UTC-3 todo el año), con un corrimiento opcional en días.
