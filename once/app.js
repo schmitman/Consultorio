@@ -146,10 +146,10 @@ return `<button class="loc" type="button" data-t="${t.id}" aria-label="Ver ${E(t
 Array.from({length:9},(_,k)=>`<path d="M${k*18.23} 108h18.230v12a9.110 9.110 0 0 1-18.230 0z" fill="${k%2?'#fff':c}"/>`).join('')+
 `<path d="M0 108h164v4H0z" fill="#000" opacity=".15"/></svg><span class="cart${lg?' lg':''}">${E(t.n)}</span></button>`};
 const P=n=>'$'+n.toLocaleString('es-AR');
-const ficha=t=>`<article class="t r-${t.r[0]}" id="t-${t.id}"><div><h3>${E(t.n)}</h3><p class="ru">${t.r.map(r=>R[r][0]).join(", ")}</p><p class="dir">${t.d.length?t.d.map(d=>`<a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(d.split(',')[0]+', Balvanera, Buenos Aires')}" target="_blank" rel="noopener">${E(d)}</a>`).join(' y '):'Sin dirección publicada'}</p></div>
+const ficha=t=>`<article class="t r-${t.r[0]}" id="t-${t.id}" data-i="${t.id}"><div><h3>${E(t.n)}</h3><p class="ru">${t.r.map(r=>R[r][0]).join(", ")}</p><p class="dir">${t.d.length?t.d.map(d=>`<a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(d.split(',')[0]+', Balvanera, Buenos Aires')}" target="_blank" rel="noopener">${E(d)}</a>`).join(' y '):'Sin dirección publicada'}</p></div>
 <p>${E(t.t)}</p>
 <p><b>${M[t.m]}.</b> ${E(t.mn||'')}</p>${t.p.length?`<dl>${t.p.map(p=>`<div><dt>${E(p[0])}</dt><dd>${P(p[1])}${p[2]?`<small>${E(p[2])}</small>`:''}</dd></div>`).join('')}</dl>`:'<p class="dir">Sin precios a la vista en la web.</p>'}${t.a?`<p class="avi">${E(t.a)}</p>`:''}
-<div class="lnk">${U(t.w)?`<a href="${U(t.w)}" target="_blank" rel="noopener">Ir a la tienda</a>`:''}${U(t.ig)?`<a href="${U(t.ig)}" target="_blank" rel="noopener">Instagram</a>`:''}${t.wa?`<a href="https://wa.me/${E(t.wa)}" target="_blank" rel="noopener">WhatsApp</a>`:''}</div></article>`;
+<div class="lnk">${U(t.w)?`<a href="${U(t.w)}" data-c="${t.id} web" target="_blank" rel="noopener">Ir a la tienda</a>`:''}${U(t.ig)?`<a href="${U(t.ig)}" data-c="${t.id} instagram" target="_blank" rel="noopener">Instagram</a>`:''}${t.wa?`<a href="https://wa.me/${E(t.wa)}" data-c="${t.id} whatsapp" target="_blank" rel="noopener">WhatsApp</a>`:''}</div></article>`;
 const raiz=w=>w.length>4?w.replace(/(ces|z)$/,'').replace(/(es|s)$/,''):w;
 const VAC=new Set('de del la las el los en y o para por con un una que quiero busco tienda tiendas once'.split(' '));
 for(const t of T){t.x=N([t.r.map(r=>R[r][0]),t.v,t.t,t.p.map(p=>p[0])].flat(2).join(' '));t.y=' '+N([t.n,t.d].flat().join(' '))}
@@ -170,11 +170,11 @@ let mapa,pidiendo;const Tm=T.map(t=>({id:t.id,nombre:t.n,t}));const calleDe={};f
 const traer=(t,a)=>new Promise((si,no)=>{const e=document.createElement(t);Object.assign(e,a);e.onload=si;e.onerror=no;document.head.append(e)});
 function mostrarMapa(l){const c=$('cal').value,va=d=>!c||calleDe[d]===c;if(mapa)return mapa.actualizar(Tm.filter(x=>l.includes(x.t)),va);if(pidiendo)return;pidiendo=true;
 (async()=>{try{const[r]=await Promise.all([fetch('mapa.json?v=2e0a61f2'),traer('link',{rel:'stylesheet',href:'mapa/mapa.css?v=70f45842'}),traer('script',{src:'mapa/leaflet.js?v=dc71f8a6'})]);if(!r.ok)throw 0;const d=await r.json();await traer('script',{src:'mapa/grupos.js?v=c3feaf6e'});await traer('script',{src:'mapa/mapa.js?v=b740f7f2'});
-mapa=crearMapa($('mp'),d,{E,color:x=>`var(--p-${x.t.r[0]})`,dibujo:x=>icono(x.t.r[0]),rubro:x=>R[x.t.r[0]][0],calles:T.flatMap(t=>t.c),abrir:id=>{const t=T.find(t=>t.id===id);$('mf').innerHTML=ficha(t).replace(/ id="[^"]*"/,'');$('mf').scrollIntoView({block:'nearest',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})}});
+mapa=crearMapa($('mp'),d,{E,color:x=>`var(--p-${x.t.r[0]})`,dibujo:x=>icono(x.t.r[0]),rubro:x=>R[x.t.r[0]][0],calles:T.flatMap(t=>t.c),abrir:id=>{window.contar?.(id,'ficha');const t=T.find(t=>t.id===id);$('mf').innerHTML=ficha(t).replace(/ id="[^"]*"/,'');$('mf').scrollIntoView({block:'nearest',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})}});
 $('mpt').textContent='Los números juntan locales cercanos: tocalos para acercarte. Tocá un local y su ficha aparece acá abajo. La ubicación es aproximada, por calle y altura.';if(F.v==='ma')pinta()}
 catch(e){console.error(e);pidiendo=false;$('mpt').innerHTML='No se pudo cargar el mapa. <button type="button" class="sel" id="mpr">Probar de nuevo</button>'}})()}
 $('mpt').onclick=e=>{if(e.target.id==='mpr'){$('mpt').textContent='Cargando el mapa…';pinta()}};
-$('mp').addEventListener('click',e=>{const b=e.target.closest('[data-t]');if(b){const t=T.find(t=>t.id===b.dataset.t);$('mf').innerHTML=ficha(t).replace(/ id="[^"]*"/,'');$('mf').scrollIntoView({block:'nearest'})}});
+$('mp').addEventListener('click',e=>{const b=e.target.closest('[data-t]');if(b){const t=T.find(t=>t.id===b.dataset.t);window.contar?.(t.id,'ficha');$('mf').innerHTML=ficha(t).replace(/ id="[^"]*"/,'');$('mf').scrollIntoView({block:'nearest'})}});
 $('vta').onclick=()=>{F.v='ta';pinta()};$('vma').onclick=()=>{F.v='ma';pinta()};
 const calles={};for(const t of T)for(const c of new Set(t.c))calles[c]=(calles[c]||0)+1;
 $('cal').innerHTML='<option value="">Todas las calles</option>'+Object.keys(calles).sort((a,b)=>a.localeCompare(b,'es')).map(c=>`<option value="${E(c)}">${E(c)} (${calles[c]})</option>`).join('');

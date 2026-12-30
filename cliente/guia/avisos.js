@@ -7,7 +7,7 @@
   let datos = null, seguro = 0;
   function pintar() {
     const l = datos?.ok ? datos.avisos : [];
-    caja.innerHTML = `<h2>Avisos de errores${l.length ? ` (${l.length})` : ''}</h2>` + (
+    caja.innerHTML = `<h2>Avisos de errores en la guía de Flores${l.length ? ` (${l.length})` : ''}</h2>` + (
       !datos ? '<p class="chico">Cargando…</p>'
         : !datos.ok ? '<p class="chico">No se pudieron cargar los avisos. Volvé a abrir esta página.</p>'
           : !l.length ? '<p class="chico">Nadie avisó de ningún error.</p>'

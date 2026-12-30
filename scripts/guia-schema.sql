@@ -8,6 +8,15 @@ CREATE TABLE IF NOT EXISTS conteo (
   PRIMARY KEY (dia, tienda, tipo)
 ) WITHOUT ROWID;
 
+-- Lo mismo para la guía de Once, aparte: hay tiendas con el mismo id en las dos guías.
+CREATE TABLE IF NOT EXISTS conteo_once (
+  dia TEXT NOT NULL,
+  tienda TEXT NOT NULL,
+  tipo TEXT NOT NULL,                  -- como en conteo; con "guia": visita y flores (toques al botón de la guía de Flores)
+  n INTEGER NOT NULL,
+  PRIMARY KEY (dia, tienda, tipo)
+) WITHOUT ROWID;
+
 -- Avisos de errores que dejan desde el bichito de la guía. Solo lo que escriben: no hay IP, mail ni nada que diga quién fue.
 CREATE TABLE IF NOT EXISTS avisos (
   id INTEGER PRIMARY KEY,

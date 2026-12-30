@@ -4,9 +4,11 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { DatabaseSync } from 'node:sqlite';
 import { onRequestPost } from '../functions/avellaneda/contar.js';
+import { onRequestPost as onceContar } from '../once/functions/contar.js';
 import { onRequestGet } from '../functions/api/cliente/guia.js';
 import { diaAr } from '../functions/_lib/conteo.js';
 import { TIENDAS } from '../functions/_lib/tiendas-guia.js';
+import { TIENDAS as DE_ONCE } from '../functions/_lib/tiendas-once.js';
 
 const H = 'https://maraschmitman.com', EQUIPO = 'https://prueba.cloudflareaccess.com';
 const [A, B] = Object.keys(TIENDAS);
@@ -15,11 +17,11 @@ function base() {
   sql.exec(readFileSync(new URL('./guia-schema.sql', import.meta.url), 'utf8'));
   return { sql, prepare: (q) => { const st = sql.prepare(q); let a = []; const o = { bind: (...x) => { a = x; return o; }, first: async () => st.get(...a) ?? null, all: async () => ({ results: st.all(...a) }), run: async () => st.run(...a) }; return o; } };
 }
-const mandar = (db, cuerpo, { origin = H, tipo = 'application/json', ua = 'Mozilla/5.0 (iPhone)' } = {}) => onRequestPost({
+const mandar = (db, cuerpo, { origin = H, tipo = 'application/json', ua = 'Mozilla/5.0 (iPhone)', a = onRequestPost } = {}) => a({
   env: { DB_GUIA: db },
   request: new Request(`${H}/avellaneda/contar`, { method: 'POST', body: typeof cuerpo === 'string' ? cuerpo : JSON.stringify(cuerpo), headers: { origin, 'content-type': tipo, 'user-agent': ua } }),
 });
-const filas = (db) => db.sql.prepare('SELECT tienda, tipo, n FROM conteo ORDER BY tienda, tipo').all().map((f) => ({ ...f }));
+const filas = (db, tabla = 'conteo') => db.sql.prepare(`SELECT tienda, tipo, n FROM ${tabla} ORDER BY tienda, tipo`).all().map((f) => ({ ...f }));
 
 test('suma por tienda y por tipo', async () => {
   const db = base();
@@ -40,6 +42,19 @@ test('no entra nada raro', async () => {
   assert.equal((await mandar(db, { e: [[A, 'vio']] }, { tipo: 'text/plain' })).status, 415);
   await mandar(db, { e: [[A, 'vio']] }, { ua: 'Googlebot/2.1' });
   assert.deepEqual(filas(db), []);
+});
+
+test('cada guía suma en lo suyo, también con una tienda que está en las dos', async () => {
+  const db = base(), dos = Object.keys(TIENDAS).find((t) => Object.hasOwn(DE_ONCE, t)), once = { a: onceContar };
+  assert.ok(dos);
+  const soloFlores = Object.keys(TIENDAS).find((t) => !Object.hasOwn(DE_ONCE, t));
+  assert.equal((await mandar(db, { e: [[dos, 'vio'], ['guia', 'visita'], ['guia', 'flores'], ['guia', 'once'], [soloFlores, 'vio']] }, once)).status, 204);
+  assert.deepEqual(filas(db), []);
+  assert.deepEqual(filas(db, 'conteo_once'), [{ tienda: dos, tipo: 'vio', n: 1 }, { tienda: 'guia', tipo: 'flores', n: 1 }, { tienda: 'guia', tipo: 'visita', n: 1 }]);
+  await mandar(db, { e: [[dos, 'web'], ['guia', 'flores']] });
+  assert.deepEqual(filas(db), [{ tienda: dos, tipo: 'web', n: 1 }]);
+  assert.equal(filas(db, 'conteo_once').length, 3);
+  assert.equal((await mandar(db, { e: [[dos, 'vio']] }, { ...once, origin: 'https://otro.com' })).status, 403);
 });
 
 test('sin base o con la base caída, la guía sigue', async () => {
@@ -74,7 +89,15 @@ test('el panel es solo para Mara y respeta el período', async () => {
   assert.equal((await ver(mara, '', { ...env, DB_GUIA: undefined })).s, 503);
   const siete = await ver(mara, '?dias=7');
   assert.match(siete.r.headers.get('cache-control'), /no-store/);
-  assert.deepEqual(siete.d.tiendas, [{ nombre: TIENDAS[A], vio: 5 }]); assert.equal(siete.d.visitas, 5); assert.equal(siete.d.once, 2); assert.equal(siete.d.desde, diaAr(-40));
+  assert.deepEqual(siete.d.tiendas, [{ nombre: TIENDAS[A], vio: 5 }]); assert.equal(siete.d.visitas, 5); assert.equal(siete.d.otra, 2); assert.equal(siete.d.desde, diaAr(-40));
   assert.equal((await ver(mara, '?dias=30')).d.tiendas[0].vio, 15);
   assert.equal((await ver(mara)).d.tiendas.length, 2);
+  const C = Object.keys(DE_ONCE)[0], po = db.sql.prepare('INSERT INTO conteo_once VALUES (?, ?, ?, ?)');
+  assert.equal((await ver(mara, '?guia=once')).d.desde, null);
+  po.run(diaAr(), C, 'vio', 4); po.run(diaAr(), 'guia', 'visita', 7); po.run(diaAr(), 'guia', 'flores', 1);
+  const o = (await ver(mara, '?guia=once&dias=30')).d;
+  assert.deepEqual(o, { ok: true, desde: diaAr(), visitas: 7, otra: 1, total: Object.keys(DE_ONCE).length, tiendas: [{ nombre: DE_ONCE[C], vio: 4 }] });
+  assert.equal((await ver(null, '?guia=once')).s, 401);
+  assert.equal((await ver(await token('cliente@ejemplo.com'), '?guia=once')).s, 403);
+  assert.equal((await ver(mara, '?dias=7')).d.visitas, 5);
 });

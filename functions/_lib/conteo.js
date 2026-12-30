@@ -1,6 +1,14 @@
-// Lo común al contador de la guía de tiendas y a su panel.
-export const GUIA = 'guia';
-export const DE_GUIA = ['visita', 'once']; // lo que se cuenta de la página entera: visitas y toques al botón de la guía de Once
+// Lo común al contador de las guías de tiendas (Flores y Once) y a su panel.
+import { TIENDAS as FLORES } from './tiendas-guia.js';
+import { TIENDAS as ONCE } from './tiendas-once.js';
+
+export const GUIA = 'guia'; // la página entera
+// Cada guía suma en su propia tabla: hay tiendas con el mismo id en las dos.
+// otra: el tipo que cuenta los toques al botón que lleva a la otra guía.
+export const GUIAS = {
+  flores: { tabla: 'conteo', tiendas: FLORES, otra: 'once' },
+  once: { tabla: 'conteo_once', tiendas: ONCE, otra: 'flores' },
+};
 export const TIPOS = ['vio', 'ficha', 'toco', 'whatsapp', 'web', 'instagram', 'otro'];
 
 // Día en Argentina (UTC-3 todo el año), con un corrimiento opcional en días.
