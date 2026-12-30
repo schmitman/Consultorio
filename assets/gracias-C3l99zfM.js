@@ -1,4 +1,4 @@
-import{f as e,i as t,n,o as r,t as i,y as a}from"./src-C_cfXvVZ.js";import{createRoot as o}from"react-dom/client";import{useEffect as s,useState as c}from"react";import{Fragment as l,jsx as u,jsxs as d}from"react/jsx-runtime";var f=`/`,p=a(`Comprobante: Diagnóstico 1 a 1`,`Hola Mara,
+import{f as e,i as t,n,o as r,t as i,y as a}from"./src-BFPX-sjX.js";import{createRoot as o}from"react-dom/client";import{useEffect as s,useState as c}from"react";import{Fragment as l,jsx as u,jsxs as d}from"react/jsx-runtime";var f=`/`,p=a(`Comprobante: Diagnóstico 1 a 1`,`Hola Mara,
 
 Te mando el comprobante de la transferencia para el Diagnóstico 1 a 1.
 

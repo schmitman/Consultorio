@@ -33,8 +33,8 @@ export const Agendar: React.FC = () => {
   return (
     <div className="min-h-dvh watercolor-paper-bg">
       <header className="px-5 sm:px-10 h-14 flex items-center justify-between border-b hairline bg-paper/85">
-        <a href={sitio} className="font-serif text-2xl text-ink leading-none" aria-label="Volver al sitio">MS<span className="dot">.</span></a>
-        <a href={sitio} className="text-sm text-muted hover:text-ink">← Volver al sitio</a>
+        <a href={sitio} className="h-full inline-flex items-center font-serif text-2xl text-ink leading-none" aria-label="Volver al sitio">MS<span className="dot">.</span></a>
+        <a href={sitio} className="h-full inline-flex items-center text-sm text-muted hover:text-ink">← Volver al sitio</a>
       </header>
 
       <main className="max-w-3xl mx-auto px-5 sm:px-10 py-12 lg:py-16">
