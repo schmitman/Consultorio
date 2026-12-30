@@ -4,3 +4,5 @@
 # La guía de tiendas tiene su dominio: la carpeta que usa ese proyecto no se muestra acá
 /guia    https://avellanedaynazca.com.ar/    301
 /guia/*  https://avellanedaynazca.com.ar/:splat    301
+/once    https://tiendasdeonce.com.ar/    301
+/once/*  https://tiendasdeonce.com.ar/:splat    301

@@ -41,5 +41,8 @@ Cada cliente entra por `maraschmitman.com/<Nombre>` con su mail; Mara entra por 
 - **Panel:** `/cliente/guia/`, solo para Mara, detrás de Cloudflare Access. Los números no están en este repo.
 - **Pruebas:** `node --test scripts/guia.test.mjs scripts/guia-avisos.test.mjs`.
 
+## Guía de Once
+- `once/`: la guía de tiendas de tiendasdeonce.com.ar (se genera afuera de este repo; no se edita a mano). La publica un proyecto aparte de Cloudflare Pages, `tiendas-de-once`, con `once` como carpeta raíz. Son solo archivos: no tiene funciones, contador ni base.
+
 ## Contenido
 Textos, programas, preguntas frecuentes y prensa viven en `nuevodiseno-src/src/content.ts`.

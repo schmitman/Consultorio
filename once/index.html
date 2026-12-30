@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<title>Las tiendas de Once: telas, cotillón, blanco, juguetes y bazar</title>
+<meta name="description" content="118 tiendas del barrio de Once, en Buenos Aires: telas, cotillón, ropa blanca, juguetes y bazar. Buscá por producto, por nombre o por calle, y fijate si venden por menor o por mayor.">
+<meta property="og:title" content="Las tiendas de Once: telas, cotillón, blanco, juguetes y bazar"><meta property="og:description" content="118 tiendas del barrio de Once, en Buenos Aires: telas, cotillón, ropa blanca, juguetes y bazar. Buscá por producto, por nombre o por calle, y fijate si venden por menor o por mayor."><meta property="og:type" content="website"><meta property="og:locale" content="es_AR"><meta property="og:site_name" content="Las tiendas de Once"><meta property="og:url" content="https://tiendasdeonce.com.ar/"><link rel="canonical" href="https://tiendasdeonce.com.ar/"><meta property="og:image" content="https://tiendasdeonce.com.ar/compartir.jpg?v=08427b1d"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Dibujo de una cuadra con locales de Once y el nombre de la guía"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="icono.svg" type="image/svg+xml">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Chivo:wght@400;500;700;900&family=Sansita:wght@700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#fff,#17141f);--ink:light-dark(#1b1a1f,#f3f0f7);--sua:light-dark(#5b5965,#b3adbf);--linea:light-dark(#dcdae0,#3a3547);--papel:light-dark(#fff,#211d2c);--hueco:light-dark(#f4f2ee,#2a2537);
+--cielo:light-dark(#ffcf33,#2b2152);--rojo:light-dark(#c4153a,#ff7f92);--vereda:light-dark(#c9c6bf,#3b3647);--calle:light-dark(#56545c,#100e16);
+--telas:light-dark(#b3125f,#ff86bd);--cotillon:light-dark(#0b7d74,#5ad6c8);--blanco:light-dark(#1d5fa8,#8fc1ff);--juguetes:light-dark(#b8460e,#ffab7a);--bazar:light-dark(#6a3fa0,#c9a6ff);--cartel:#ffe14d;--tinta:#1b1a1f}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+/* barras siempre a la vista (Mac las esconde): la de la página a la derecha y la de la calle */
+:root{--p-telas:#b3125f;--p-cotillon:#0b7d74;--p-blanco:#1d5fa8;--p-juguetes:#b8460e;--p-bazar:#6a3fa0}
+html{overflow-y:scroll}
+html::-webkit-scrollbar{width:16px}html::-webkit-scrollbar-track{background:var(--hueco)}
+html::-webkit-scrollbar-thumb{background:var(--sua);border:3px solid var(--hueco);border-radius:8px;min-height:56px}html::-webkit-scrollbar-thumb:hover{background:var(--ink)}
+.cuadra::-webkit-scrollbar{height:16px}.cuadra::-webkit-scrollbar-track{background:var(--vereda)}
+.cuadra::-webkit-scrollbar-thumb{background:var(--ink);border:4px solid var(--vereda);border-radius:8px}
+@supports not selector(::-webkit-scrollbar){html{scrollbar-color:var(--sua) var(--hueco)}.cuadra{scrollbar-color:var(--ink) var(--vereda)}}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Chivo,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,p,ul,dl,dd{margin:0}ul{padding:0;list-style:none}
+h1,h2,h3{font-family:Sansita,Chivo,sans-serif;line-height:1.08;text-wrap:balance}
+button,input,select{font:inherit;color:inherit}button{cursor:pointer}a{color:inherit}
+:focus-visible{outline:3px solid var(--rojo);outline-offset:2px}
+.an{max-width:1240px;margin-inline:auto;padding-inline:max(16px,4vw)}
+header{background:var(--cielo);padding-top:clamp(22px,4vw,46px)}
+h1{font-size:clamp(33px,5.4vw,52px);font-weight:800;max-width:17em}
+.baj{margin-top:10px;max-width:40em;font-size:17px}
+.otra{display:inline-flex;align-items:center;gap:8px;min-height:44px;margin-bottom:14px;padding:0 16px;border-radius:10px;background:var(--ink);color:var(--bg);font-weight:700;text-decoration:none}
+@media(hover:hover){.otra:hover{text-decoration:underline}}
+.car{margin-top:8px;font-size:15px;font-weight:700}
+.caja{display:flex;gap:6px;background:var(--papel);border:2px solid var(--ink);border-radius:14px;padding:5px;margin-top:18px;max-width:760px}
+.caja input{flex:1;border:0;background:none;padding:10px;font-size:17px;outline:0}
+.caja:focus-within{outline:3px solid var(--rojo);outline-offset:2px}
+.caja button{width:44px;border:0;background:none;font-size:22px}
+.ops{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.ops button,.sel{min-height:44px;border:1.5px solid var(--ink);background:var(--papel);border-radius:10px;padding:0 14px;font-weight:700;max-width:100%}
+.ops [aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.cuadra{display:flex;align-items:flex-end;overflow-x:auto;margin-top:20px;padding-inline:max(16px,calc((100vw - 1240px)/2 + 4vw));scroll-snap-type:x proximity;scroll-padding-inline:16px;min-height:236px}
+.loc{flex:none;width:164px;border:0;background:none;padding:0;scroll-snap-align:start;display:block;position:relative}
+.loc svg{display:block;width:164px;height:236px}
+.loc:hover .cart{text-decoration:underline}
+.cart{position:absolute;inset:64px 0 auto;height:44px;display:flex;align-items:center;justify-content:center;text-align:center;font:800 17px/1.02 Sansita,Chivo,sans-serif;color:#fff;padding:2px 6px;overflow-wrap:break-word}
+.cart.lg{font-size:14px}
+.esq{flex:none;align-self:flex-start;background:#16161a;color:#fff;border-radius:5px;box-shadow:0 0 0 2px #fff,0 0 0 3.5px #16161a;font-weight:700;font-size:15px;padding:7px 12px;margin:8px 10px 0 12px;position:sticky;left:8px;z-index:1}
+.nadie{padding:80px 0;font-weight:700}
+.suelo{height:14px;background:var(--vereda);border-bottom:16px solid var(--calle);box-sizing:content-box}
+main{padding-block:30px 44px}
+.rub{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;padding-block:2px 12px}.rub::-webkit-scrollbar{display:none}
+.rub button{flex:none;width:104px;border:0;background:none;border-radius:12px;padding:9px 5px 8px;font-size:15px;line-height:1.15;display:flex;flex-direction:column;align-items:center;gap:6px}
+.rub svg{width:50px;height:50px;color:var(--k)}
+@media(hover:hover){.rub button:hover{background:var(--hueco)}}.rub button[aria-pressed=true]{background:var(--ink);color:var(--bg)}.rub [aria-pressed=true] svg{color:color-mix(in srgb,var(--k),var(--bg) 45%)}
+.vis{display:flex;border:2px solid var(--ink);border-radius:12px;overflow:hidden;max-width:340px;margin-bottom:16px}
+.vis button{flex:1;min-height:46px;border:0;background:var(--papel);font-weight:700}.vis [aria-pressed=true]{background:var(--ink);color:var(--bg)}.vis button:focus-visible{outline-offset:-5px}
+.mpt{margin-top:12px;font-size:15px;color:var(--sua);max-width:52em}.lista.uno{grid-template-columns:minmax(0,440px)}
+.barra{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding-bottom:12px;border-bottom:1px solid var(--linea)}
+.barra h2{flex:1 1 200px;font-size:27px}
+.lista{display:grid;gap:16px;margin-top:18px;grid-template-columns:minmax(0,1fr)}
+.t{border:1.5px solid var(--linea);border-radius:14px;background:var(--papel);padding:16px;display:flex;flex-direction:column;gap:10px;scroll-margin-top:16px}
+.t:target,.t.ya{border-color:var(--ink);box-shadow:0 0 0 2px var(--ink)}
+.t h3{font-size:23px}
+.t .ru{font-weight:700;font-size:15px}.r-telas .ru{color:var(--telas)}.r-cotillon .ru{color:var(--cotillon)}.r-blanco .ru{color:var(--blanco)}.r-juguetes .ru{color:var(--juguetes)}.r-bazar .ru{color:var(--bazar)}
+.dir{font-size:15px}
+.t dl{display:grid;gap:3px;font-size:15px}.t dl div{display:flex;gap:12px;justify-content:space-between;border-bottom:1px dotted var(--linea);padding-block:3px}.t dd{text-align:right;font-weight:700;white-space:nowrap}.t dd small{display:block;font-size:13px;font-weight:400;color:var(--sua);white-space:normal}
+.avi{font-size:15px;color:var(--rojo)}
+.lnk{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto;padding-top:4px}
+.lnk a{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border-radius:10px;border:1.5px solid var(--linea);text-decoration:none;font-size:15px;font-weight:700}
+.lnk a:first-child{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.vac{padding:26px 0;font-size:17px}
+footer{background:var(--cielo);padding-block:28px 40px}footer .an{display:grid;gap:8px 40px}footer p{max-width:44em}footer h2{font-size:23px}
+@media(min-width:680px){.lista{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(min-width:1060px){.lista{grid-template-columns:repeat(3,minmax(0,1fr))}}
+</style>
+</head>
+<body>
+<header>
+<div class="an">
+<a class="otra" href="https://avellanedaynazca.com.ar/">Tiendas de Flores <span aria-hidden="true">→</span></a>
+<h1>Las tiendas de Once</h1>
+<p class="baj">118 tiendas de telas, cotillón, ropa blanca, juguetes y bazar, con su link, si venden por menor o por mayor y algunos precios de ejemplo.</p>
+<p class="car">Versión de prueba, con datos del 30 de diciembre de 2026.</p>
+<div class="caja"><input id="q" type="search" autocomplete="off" placeholder="Buscá lienzo, globos, peluches, Larrea…" aria-label="Buscar tienda, producto o calle"><button id="x" type="button" aria-label="Borrar la búsqueda" hidden>×</button></div>
+<div class="ops"><select class="sel" id="cal" aria-label="Calle"></select><select class="sel" id="mod" aria-label="Forma de venta"><option value="">Por menor y por mayor</option><option value="menor">Vende por menor</option><option value="mayor">Vende por mayor</option><option value="nd">No lo aclara</option></select><select class="sel" id="org" aria-label="Origen"><option value="">Cualquier origen</option><option value="aca algo">Nacional, todo o en parte</option><option value="fab">Fabrica, no dice dónde</option><option value="imp">Importa</option></select></div>
+</div>
+<div class="cuadra" id="cua" tabindex="0" role="region" aria-label="Los locales, calle por calle"></div>
+<div class="suelo"></div>
+</header>
+<main class="an">
+<div class="rub" id="rub" role="group" aria-label="Rubros"></div>
+<div class="vis" role="group" aria-label="Cómo ver las tiendas"><button id="vta" type="button" aria-pressed="true">Tarjetas</button><button id="vma" type="button" aria-pressed="false">Mapa</button></div>
+<div class="barra"><h2 id="cnt" aria-live="polite"></h2><button class="sel" id="todo" type="button" hidden>Sacar filtros</button>
+<select class="sel" id="ord" aria-label="Orden"><option value="cal">Por calle y altura</option><option value="nom">De la A a la Z</option></select></div>
+<div class="lista" id="lis"></div>
+<div id="mpc" hidden><div class="mapa" id="mp" role="region" aria-label="Mapa de las tiendas"></div><p class="mpt" id="mpt">Cargando el mapa…</p><div class="lista uno" id="mf"></div></div>
+</main>
+<footer><div class="an"><h2>De dónde salen los datos</h2>
+<p>Todo sale de la web de cada tienda. Si la tienda no publica un dato, la ficha lo dice o lo deja afuera. También avisa cuando la dirección sale de Google Maps o la web de la tienda da dos distintas.</p>
+<p>Los precios son ejemplos del 30/12/2026 y cambian seguido, así que confirmalos antes de ir. Ninguna tienda pagó por estar. Los dibujos de los locales son inventados.</p>
+<h2>Tus datos</h2>
+<p>No hace falta cuenta y no hay publicidad. Lo que buscás no sale de tu navegador. La página está alojada en Cloudflare, que puede registrar las visitas, y las letras las carga Google Fonts.</p>
+<p>Si tu tienda está mal cargada o querés que la saquemos, escribinos a <!--email_off--><a href="mailto:info@avellanedaynazca.com.ar">info@avellanedaynazca.com.ar</a><!--/email_off-->, el mismo mail de la guía de Flores.</p></div></footer>
+<script src="app.js?v=e0b56074"></script>
+</body>
+</html>
