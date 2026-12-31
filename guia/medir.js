@@ -50,7 +50,7 @@
   $('ej').addEventListener('click', () => setTimeout(buscar, 50));
 
   const filtro = (cual, valor) => ev('filtrar', { content_type: cual, content_id: valor });
-  const NOM = { min: 'minimo', niv: 'precio', pub: 'para quien', ext: 'ademas' };
+  const NOM = { min: 'minimo', niv: 'precio', pub: 'para quien', ori: 'origen', ext: 'ademas' };
   $('cal').addEventListener('change', (e) => filtro('calle', e.target.value === '*' ? 'Otras calles' : e.target.value || 'Todas'));
   $('ord').addEventListener('change', (e) => filtro('orden', e.target.selectedOptions[0].textContent));
   $('fil').addEventListener('change', (e) => { const x = e.target; if (x.checked && x.name) filtro(NOM[x.name.slice(1)] || x.name, x.nextElementSibling.textContent); });
