@@ -5,10 +5,12 @@ import { readFileSync } from 'node:fs';
 import { DatabaseSync } from 'node:sqlite';
 import { onRequestPost } from '../functions/avellaneda/contar.js';
 import { onRequestPost as onceContar } from '../once/functions/contar.js';
+import { onRequestPost as nacionalContar } from '../nacional/functions/contar.js';
 import { onRequestGet } from '../functions/api/cliente/guia.js';
 import { diaAr } from '../functions/_lib/conteo.js';
 import { TIENDAS } from '../functions/_lib/tiendas-guia.js';
 import { TIENDAS as DE_ONCE } from '../functions/_lib/tiendas-once.js';
+import { MARCAS } from '../functions/_lib/marcas-nacional.js';
 
 const H = 'https://maraschmitman.com', EQUIPO = 'https://prueba.cloudflareaccess.com';
 const [A, B] = Object.keys(TIENDAS);
@@ -55,6 +57,10 @@ test('cada guía suma en lo suyo, también con una tienda que está en las dos',
   assert.deepEqual(filas(db), [{ tienda: dos, tipo: 'web', n: 1 }]);
   assert.equal(filas(db, 'conteo_once').length, 3);
   assert.equal((await mandar(db, { e: [[dos, 'vio']] }, { ...once, origin: 'https://otro.com' })).status, 403);
+  const m = Object.keys(MARCAS)[0];
+  await mandar(db, { e: [[m, 'ficha'], ['guia', 'visita'], ['guia', 'flores'], ['guia', 'undefined'], [soloFlores, 'vio']] }, { a: nacionalContar });
+  assert.deepEqual(filas(db, 'conteo_nacional'), [{ tienda: 'guia', tipo: 'visita', n: 1 }, { tienda: m, tipo: 'ficha', n: 1 }].sort((a, b) => (a.tienda < b.tienda ? -1 : 1)));
+  assert.equal(filas(db, 'conteo_once').length, 3);
 });
 
 test('sin base o con la base caída, la guía sigue', async () => {
@@ -97,6 +103,9 @@ test('el panel es solo para Mara y respeta el período', async () => {
   po.run(diaAr(), C, 'vio', 4); po.run(diaAr(), 'guia', 'visita', 7); po.run(diaAr(), 'guia', 'flores', 1);
   const o = (await ver(mara, '?guia=once&dias=30')).d;
   assert.deepEqual(o, { ok: true, desde: diaAr(), visitas: 7, otra: 1, total: Object.keys(DE_ONCE).length, tiendas: [{ nombre: DE_ONCE[C], vio: 4 }] });
+  const M = Object.keys(MARCAS)[0]; db.sql.prepare('INSERT INTO conteo_nacional VALUES (?, ?, ?, ?)').run(diaAr(), M, 'toco', 2);
+  assert.deepEqual((await ver(mara, '?guia=nacional')).d, { ok: true, desde: diaAr(), visitas: 0, total: Object.keys(MARCAS).length, tiendas: [{ nombre: MARCAS[M], toco: 2 }] }); // sin botón a otra guía
+  assert.equal((await ver(mara, '?guia=constructor')).d.visitas, 5);
   assert.equal((await ver(null, '?guia=once')).s, 401);
   assert.equal((await ver(await token('cliente@ejemplo.com'), '?guia=once')).s, 403);
   assert.equal((await ver(mara, '?dias=7')).d.visitas, 5);

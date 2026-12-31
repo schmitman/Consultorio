@@ -100,11 +100,11 @@ return `<svg viewBox="0 0 118 132" aria-hidden="true"><path d="${g}" fill="${c}"
 const cap=s=>s[0].toUpperCase()+s.slice(1),P=n=>'$'+n.toLocaleString('es-AR'),SP='Sin provincia publicada';
 const lugar=t=>t.pv==='CABA'?'Ciudad de Buenos Aires':[t.ci,t.pv&&t.pv!==t.ci?(t.pv==='Buenos Aires'?'provincia de Buenos Aires':t.pv):null].filter(Boolean).join(', ')||'No publica de dónde es';
 const PQ=['mujer','hombre','chicos','bebés'];
-const ficha=t=>`<article class="t" id="t-${t.id}"><div class="cab">${prenda(t,t.i)}<div><h3>${E(t.n)}</h3><p class="don">${E(cap(t.r))}. ${E(lugar(t))}</p></div></div>
+const ficha=t=>`<article class="t" id="t-${t.id}" data-i="${t.id}"><div class="cab">${prenda(t,t.i)}<div><h3>${E(t.n)}</h3><p class="don">${E(cap(t.r))}. ${E(lugar(t))}</p></div></div>
 <p>${E(t.d)}</p>${t.p.length?`<dl>${t.p.map(p=>`<div><dt>${E(p[0])}</dt><dd>${P(p[1])}</dd></div>`).join('')}</dl>`:''}
 ${[['Talles',t.ta],['Envíos',t.en],['Compra',t.mi],['Tela',t.ma]].filter(x=>x[1]).map(x=>`<p class="dat"><b>${x[0]}.</b> ${E(x[1].replace(/\.?$/,'.'))}</p>`).join('')}
 <details class="dic"><summary>De dónde sale el dato</summary><p>${t.di==='parte'?'Lo cuenta de una parte de lo que vende: ':''}“${E(t.c)}” <a href="${U(t.cu)}" target="_blank" rel="noopener">Ver la página</a></p></details>
-<div class="lnk"><a href="${U(t.w)}" target="_blank" rel="noopener">Ir a la tienda</a>${U(t.ig)?`<a href="${U(t.ig)}" target="_blank" rel="noopener">Instagram</a>`:''}${t.wa?`<a href="https://wa.me/${E(t.wa)}" target="_blank" rel="noopener">WhatsApp</a>`:''}</div></article>`;
+<div class="lnk"><a href="${U(t.w)}" data-c="${t.id} web" target="_blank" rel="noopener">Ir a la tienda</a>${U(t.ig)?`<a href="${U(t.ig)}" data-c="${t.id} instagram" target="_blank" rel="noopener">Instagram</a>`:''}${t.wa?`<a href="https://wa.me/${E(t.wa)}" data-c="${t.id} whatsapp" target="_blank" rel="noopener">WhatsApp</a>`:''}</div></article>`;
 for(const t of T){t.x=N([t.n,t.ci,t.pv,t.r,t.v,t.d,t.q,t.p.map(p=>p[0])].flat(2).join(' '));t.pv2=t.pv==='Buenos Aires'?'Provincia de Buenos Aires':t.pv||SP}
 const raiz=w=>w.length>4?w.replace(/(ces|z)$/,'').replace(/(es|s)$/,''):w,VAC=new Set('de del la las el los en y o para por con un una ropa marca marcas'.split(' '));
 const F={fr:['Toda',t=>t.r],fp:['Todos',t=>t.q],fv:['Todas',t=>t.pv2]};

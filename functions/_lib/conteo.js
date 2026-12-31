@@ -1,6 +1,7 @@
-// Lo común al contador de las guías de tiendas (Flores y Once) y a su panel.
+// Lo común al contador de las guías de tiendas (Flores, Once y Ropa argentina) y a su panel.
 import { TIENDAS as FLORES } from './tiendas-guia.js';
 import { TIENDAS as ONCE } from './tiendas-once.js';
+import { MARCAS } from './marcas-nacional.js';
 
 export const GUIA = 'guia'; // la página entera
 // Cada guía suma en su propia tabla: hay tiendas con el mismo id en las dos.
@@ -8,6 +9,7 @@ export const GUIA = 'guia'; // la página entera
 export const GUIAS = {
   flores: { tabla: 'conteo', tiendas: FLORES, otra: 'once' },
   once: { tabla: 'conteo_once', tiendas: ONCE, otra: 'flores' },
+  nacional: { tabla: 'conteo_nacional', tiendas: MARCAS }, // sin botón a otra guía
 };
 export const TIPOS = ['vio', 'ficha', 'toco', 'whatsapp', 'web', 'instagram', 'otro'];
 

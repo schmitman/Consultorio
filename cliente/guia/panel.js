@@ -1,4 +1,4 @@
-// Números de las guías de tiendas (Flores y Once), solo para Mara. Los datos salen de /api/cliente/guia.
+// Números de las guías de tiendas (Flores, Once y Ropa argentina), solo para Mara. Los datos salen de /api/cliente/guia.
 (() => {
   const caja = document.getElementById('panel'), $ = (s) => caja.querySelector(s);
   const E = (s) => String(s).replace(/[&<>"]/g, (c) => `&#${c.charCodeAt(0)};`);
@@ -9,6 +9,7 @@
   const GUIAS = {
     flores: { boton: 'Flores', titulo: 'La guía de Flores', ficha: 'Abrieron<br>su ficha', otra: 'Once', nota: ', que se cuentan desde el 30/12/2026', vieron: 'su tarjeta estuvo al menos un segundo en la pantalla, o abrieron su ficha.' },
     once: { boton: 'Once', titulo: 'La guía de Once', ficha: 'Tocaron<br>su local', otra: 'Flores', nota: '', vieron: 'su tarjeta estuvo al menos un segundo en la pantalla, o tocaron su local en la calle dibujada o en el mapa.' },
+    nacional: { boton: 'Ropa argentina', titulo: 'Ropa argentina', ficha: 'Tocaron<br>su prenda', vieron: 'su tarjeta estuvo al menos un segundo en la pantalla, o tocaron su prenda en la soga.' },
   };
   const LINKS = [['whatsapp', 'WhatsApp'], ['web', 'web'], ['instagram', 'Instagram'], ['otro', 'otras redes']];
   const ORDEN = { toco: 'Más tocadas', vio: 'Más vistas', nombre: 'A a Z' };
@@ -30,7 +31,7 @@
 <p id="nada" class="chico" hidden></p><button type="button" class="mas" id="mas" hidden>Ver más</button></div>
 <section class="nota"><h2>Cómo leer esto</h2>
 <p><b>La vieron:</b> <span id="vieron"></span> <b>Tocaron un link:</b> fueron a su WhatsApp, su web o sus redes.</p>
-<p>Cada celular o computadora suma una vez por día en cada tienda, y una vez por día en el botón que lleva a la otra guía. Si la misma persona vuelve mañana, suma de nuevo.</p>
+<p>Cada celular o computadora suma una vez por día en cada tienda, y una vez por día en el botón que lleva a la otra guía, si la guía lo tiene. Si la misma persona vuelve mañana, suma de nuevo.</p>
 <p>Tocar WhatsApp no quiere decir que haya escrito ni comprado. Tampoco se sabe si alguien fue al local después de ver la guía.</p></section>`;
 
   function pintar() {

@@ -17,6 +17,15 @@ CREATE TABLE IF NOT EXISTS conteo_once (
   PRIMARY KEY (dia, tienda, tipo)
 ) WITHOUT ROWID;
 
+-- Y para Ropa argentina.
+CREATE TABLE IF NOT EXISTS conteo_nacional (
+  dia TEXT NOT NULL,
+  tienda TEXT NOT NULL,                -- id de la marca, o "guia"
+  tipo TEXT NOT NULL,                  -- como en conteo; con "guia": solo visita
+  n INTEGER NOT NULL,
+  PRIMARY KEY (dia, tienda, tipo)
+) WITHOUT ROWID;
+
 -- Avisos de errores que dejan desde el bichito de la guía. Solo lo que escriben: no hay IP, mail ni nada que diga quién fue.
 CREATE TABLE IF NOT EXISTS avisos (
   id INTEGER PRIMARY KEY,
