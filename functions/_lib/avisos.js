@@ -1,5 +1,6 @@
 // Avisos de errores de la guía de tiendas.
 export const PARTES = { tarjetas: 'las tarjetas', lista: 'la lista A a Z', mapa: 'el mapa', ficha: 'la ficha de una tienda' };
+export const PARTES_NACIONAL = { soga: 'la soga', fichas: 'las fichas', ficha: 'la ficha de una marca' }; // Ropa argentina
 export const LARGO = 600;
 export const TOPE_DIARIO = 100;
 

@@ -1,5 +1,6 @@
 // node --test scripts/sumar-tienda.test.mjs  (Node 22.13+). Datos inventados.
 import test from 'node:test'; import assert from 'node:assert/strict'; import { readFileSync } from 'node:fs'; import { DatabaseSync } from 'node:sqlite';
+import { onRequestPost as sumarNacional } from '../nacional/functions/sumar.js';
 import { aviso, recibir, TEXTO, TOPE_DIARIO } from '../functions/_lib/sumar.js';
 const leer = (f) => readFileSync(new URL(f, import.meta.url), 'utf8');
 const H = 'https://avellanedaynazca.com.ar';
@@ -8,7 +9,7 @@ const bien = (o = {}) => ({ guias: ['flores'], tienda: { nombre: 'Tienda Inventa
 const mandar = async (db, cuerpo, { origin = H, tipo = 'application/json', guias = ['flores', 'once'], SUMAR = 'si' } = {}) => { const r = await recibir({ env: { DB_PEDIDOS: db, SUMAR }, request: new Request(`${H}/sumar`, { method: 'POST', body: typeof cuerpo === 'string' ? cuerpo : JSON.stringify(cuerpo), headers: { origin, 'content-type': tipo } }) }, guias); return { s: r.status, d: await r.json() }; };
 const filas = (db) => db.sql.prepare('SELECT * FROM pedidos').all();
 
-test('la versión del texto es la misma en la página y en el servidor', () => { for (const g of ['guia', 'once']) assert.ok(leer(`../${g}/suma-tu-tienda.html`).includes(`data-texto="${TEXTO}"`)); });
+test('la versión del texto es la misma en la página y en el servidor', () => { for (const g of ['guia/suma-tu-tienda', 'once/suma-tu-tienda', 'nacional/suma-tu-marca']) assert.ok(leer(`../${g}.html`).includes(`data-texto="${TEXTO}"`)); });
 test('guarda lo público y lo privado por separado, sin el origen a la vista', async () => {
   const db = base(); assert.deepEqual(await mandar(db, bien({ origen: 'aca', nota: 'Cambió la dirección', corrige: 'a20' })), { s: 200, d: { ok: true } });
   const [f] = filas(db), t = JSON.parse(f.tienda), p = JSON.parse(f.privado);
@@ -41,6 +42,9 @@ test('la guía nacional pide la página donde lo cuentan', async () => {
   const db = base(), n = bien({ guias: ['nacional'] }); n.tienda.direcciones = [];
   assert.equal((await mandar(db, n, { guias: ['nacional'] })).d.campo, 'origen_url'); assert.equal((await mandar(db, { ...n, origen_url: 'marca.com.ar/nosotros' }, { guias: ['nacional'] })).s, 200);
   assert.equal(JSON.parse(filas(db)[0].tienda).origen_url, 'https://marca.com.ar/nosotros');
+  const post = (o) => sumarNacional({ env: { DB_PEDIDOS: db, SUMAR: 'si' }, request: new Request(`${H}/sumar`, { method: 'POST', body: JSON.stringify(o), headers: { origin: H, 'content-type': 'application/json' } }) }).then((r) => r.json());
+  n.tienda.nombre = 'Otra'; assert.deepEqual(await post({ ...n, origen_url: 'marca.com.ar/otra' }), { ok: true }); assert.deepEqual(JSON.parse(filas(db)[1].guias), ['nacional']);
+  assert.equal((await post(bien())).campo, 'guias'); // por este sitio solo se piden marcas para esta guía
 });
 test('sin el CUIT de Mara no recibe nada, y con él lo muestra', async () => {
   const no = base(false), ver = async (db, SUMAR = 'si') => { const r = await aviso({ env: { DB_PEDIDOS: db, SUMAR } }); return { s: r.status, d: await r.json() }; };

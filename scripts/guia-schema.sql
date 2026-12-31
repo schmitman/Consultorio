@@ -26,3 +26,13 @@ CREATE TABLE IF NOT EXISTS avisos (
   tienda TEXT NOT NULL,                -- id de la tienda abierta, o vacío
   equipo TEXT NOT NULL                 -- por ejemplo "Chrome en Android, pantalla de 390"
 );
+
+-- Lo mismo para Ropa argentina, aparte: así el panel dice de qué guía es cada aviso.
+CREATE TABLE IF NOT EXISTS avisos_nacional (
+  id INTEGER PRIMARY KEY,
+  cuando TEXT NOT NULL,
+  texto TEXT NOT NULL,
+  parte TEXT NOT NULL,                 -- soga, fichas, ficha
+  tienda TEXT NOT NULL,                -- id de la marca que se estaba mirando, o vacío
+  equipo TEXT NOT NULL
+);

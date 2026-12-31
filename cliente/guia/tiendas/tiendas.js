@@ -7,7 +7,7 @@
   const dia = (s) => (s ? s.slice(0, 10).split('-').reverse().map(Number).join('/') : '');
   const web = (u) => (/^https?:\/\//.test(u || '') ? u : '');
   const pedir = window.pedirTiendas || (async (ruta, cuerpo) => (await fetch(`/api/cliente/${ruta}`, cuerpo ? { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(cuerpo) } : { headers: { accept: 'application/json' } })).json());
-  const GUIA = { flores: 'Flores', once: 'Once', nacional: 'Ropa nacional' }, ZONA = { flores: 'Flores', once: 'Once', otra: 'Otro barrio' };
+  const GUIA = { flores: 'Flores', once: 'Once', nacional: 'Ropa argentina' }, ZONA = { flores: 'Flores', once: 'Once', otra: 'Otro barrio' };
   const FALLA = { cuit: 'Ese CUIT no es válido. Fijate si hay un número cambiado.', sin_sesion: 'Se venció el ingreso. Recargá la página para entrar con tu mail.', solo_mara: 'Esta parte solo la puede ver Mara.', sin_base: 'La base de tiendas todavía no está conectada.', dato: 'Hay un dato que no se puede guardar así. No se guardó nada.', ya_esta: 'Esa tienda ya está en la base. Elegí sumarla a la que ya existe.', estado: 'Ese pedido ya estaba resuelto.', rubro: 'Falta elegir el rubro.' };
   const falla = (r) => FALLA[r?.error] || 'No se pudo. Probá de nuevo en un rato; lo que escribiste sigue acá.';
   const VENTA = [[null, 'No lo aclara'], ['menor', 'Solo por menor'], ['mayor', 'Solo por mayor'], ['ambas', 'Por menor y por mayor']];
