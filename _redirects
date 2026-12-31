@@ -6,3 +6,5 @@
 /guia/*  https://avellanedaynazca.com.ar/:splat    301
 /once    https://tiendasdeonce.com.ar/    301
 /once/*  https://tiendasdeonce.com.ar/:splat    301
+/nacional    https://ropaargentina.com/    301
+/nacional/*  https://ropaargentina.com/:splat    301

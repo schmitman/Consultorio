@@ -45,6 +45,7 @@ Cada cliente entra por `maraschmitman.com/<Nombre>` con su mail; Mara entra por 
 
 ## Guía de Once
 - `once/`: la guía de tiendas de tiendasdeonce.com.ar (se genera afuera de este repo; no se edita a mano). La publica un proyecto aparte de Cloudflare Pages, `tiendas-de-once`, con `once` como carpeta raíz. Son solo archivos: no tiene funciones, contador ni base.
+- `nacional/`: la guía Ropa argentina, de ropaargentina.com (se genera afuera de este repo; no se edita a mano, salvo `nacional/functions/`). La publica un proyecto aparte de Cloudflare Pages, `ropa-argentina`, con `nacional` como carpeta raíz.
 
 ## Contenido
 Textos, programas, preguntas frecuentes y prensa viven en `nuevodiseno-src/src/content.ts`.

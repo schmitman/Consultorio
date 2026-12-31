@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<title>Ropa argentina: marcas que fabrican acá y venden online</title>
+<meta name="description" content="80 marcas de todo el país que fabrican en Argentina, según cuentan en su propia web. Buscá por prenda, tipo de ropa o provincia, con precios de ejemplo y link a cada tienda.">
+<meta property="og:title" content="Ropa argentina: marcas que fabrican acá y venden online"><meta property="og:description" content="80 marcas de todo el país que fabrican en Argentina, según cuentan en su propia web. Buscá por prenda, tipo de ropa o provincia, con precios de ejemplo y link a cada tienda."><meta property="og:type" content="website"><meta property="og:locale" content="es_AR"><meta property="og:site_name" content="Ropa argentina"><meta property="og:url" content="https://ropaargentina.com/"><link rel="canonical" href="https://ropaargentina.com/"><meta property="og:image" content="https://ropaargentina.com/compartir.jpg?v=61e6a37f"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Dibujo de una soga con ropa colgada y el nombre de la guía"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="icono.svg" type="image/svg+xml">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Asap:wght@400;500;700&family=Truculenta:wght@700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#fff,#131a2b);--ink:light-dark(#1c1a24,#f2f1f6);--sua:light-dark(#5a5866,#b2b3c6);--linea:light-dark(#d9d8e0,#343d58);--papel:light-dark(#fff,#1b2438);
+--cielo:light-dark(#8fd0f0,#1d2f57);--lejos:light-dark(#6fb6dc,#182747);--ladrillo:light-dark(#c4553a,#7c3526);--junta:light-dark(#a94029,#5f271b);--rojo:light-dark(#b3261e,#ff9184);
+--tela:light-dark(#fbf6e9,#f2ead6);--hilo:#b3261e}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{overflow-y:scroll}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Asap,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,p,ul,dl,dd,blockquote{margin:0}
+h1,h2,h3,.nom{font-family:Truculenta,Asap,sans-serif;font-weight:800;line-height:1.02;text-wrap:balance}
+button,input,select{font:inherit;color:inherit}button,select{cursor:pointer}a{color:inherit}
+:focus-visible{outline:3px solid var(--rojo);outline-offset:2px}
+.an{max-width:1240px;margin-inline:auto;padding-inline:max(16px,4vw)}
+header{background:var(--cielo);padding-top:clamp(24px,4vw,48px);overflow:clip}
+h1{font-size:clamp(42px,7vw,68px)}
+.baj{font-size:18px;max-width:38em;margin-top:8px}
+/* la soga */
+.soga{display:flex;overflow-x:auto;margin-top:22px;--lado:max(16px,calc((100vw - 1240px)/2 + 4vw));padding:0 var(--lado) 0;scroll-padding-inline:16px;scrollbar-width:thin;scrollbar-color:var(--ink) transparent;background:linear-gradient(var(--ink) 0 0) 0 25px/100% 2px no-repeat local}
+.tr{flex:none;display:flex;align-items:flex-start;position:relative;padding-right:14px}
+.palo{flex:none;width:14px;align-self:stretch;background:#8a5a34;border-right:4px solid #6b4325;margin-right:10px;position:relative}
+.car{position:sticky;left:40px;align-self:flex-end;height:0;width:0;z-index:1}
+.car b{position:absolute;bottom:14px;left:-24px;background:#16161a;color:#fff;border-radius:4px;padding:6px 10px;font-weight:700;font-size:15px;line-height:1.15;white-space:nowrap}
+.pr{flex:none;width:132px;border:0;background:none;padding:14px 4px 66px;text-align:center}
+.pr svg{display:block;width:118px;height:138px;margin:0 auto;transform-origin:50% 12px}
+.pr:hover svg{rotate:-3deg}
+.nom{display:block;font-size:19px;margin-top:5px;color:var(--ink)}
+.pr:hover .nom{text-decoration:underline}
+.pared{height:46px;background-color:var(--ladrillo);background-image:linear-gradient(var(--junta) 2px,transparent 2px),linear-gradient(90deg,var(--junta) 2px,transparent 2px),linear-gradient(90deg,var(--junta) 2px,transparent 2px);background-size:100% 16px,56px 32px,56px 32px;background-position:0 0,0 0,28px 16px;border-top:7px solid var(--junta)}
+.nadie{padding:70px 0;font-weight:700}
+/* buscar */
+.ctl{display:grid;gap:10px;padding-block:26px 6px;grid-template-columns:repeat(2,minmax(0,1fr))}
+.ctl label{display:grid;gap:4px;font-size:14px;font-weight:500;color:var(--sua)}
+.ctl input,.ctl select{min-height:48px;border:2px solid var(--ink);border-radius:6px;background:var(--papel);color:var(--ink);padding:0 12px;font-size:16px;width:100%}
+.ctl .bus{grid-column:1/-1}
+.chk{display:flex;gap:10px;align-items:center;min-height:44px;font-weight:500}.chk input{width:22px;height:22px;accent-color:var(--rojo)}
+.barra{display:flex;flex-wrap:wrap;align-items:center;gap:4px 20px;padding-block:6px 14px;border-bottom:2px solid var(--ink)}
+.barra h2{font-size:32px;flex:1 1 auto}
+.lk{border:0;background:none;min-height:44px;padding:0;text-decoration:underline;font-weight:700}
+.lis{display:grid;gap:34px 30px;padding-block:28px 56px;grid-template-columns:minmax(0,1fr)}
+.t{display:flex;flex-direction:column;gap:12px;scroll-margin-top:18px;border-bottom:1px solid var(--linea);padding-bottom:26px}
+.t h3{font-size:30px}.t.ya h3{text-decoration:underline 4px var(--rojo);text-underline-offset:5px}
+.don{color:var(--sua)}
+.cab{display:flex;gap:14px;align-items:center}.cab svg{flex:none;width:62px;height:70px}
+.dic summary{cursor:pointer;min-height:44px;display:flex;align-items:center;text-decoration:underline;font-size:15px;color:var(--sua)}.dic summary::-webkit-details-marker{display:none}
+.dic p{font-size:15px;padding-bottom:6px}
+dl{display:grid;gap:2px;font-size:15px}dl div{display:flex;justify-content:space-between;gap:12px;border-bottom:1px dotted var(--linea);padding-block:3px}dd{font-weight:700;white-space:nowrap}
+.dat{font-size:15px}
+.lnk{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto}
+.lnk a{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border-radius:6px;border:2px solid var(--ink);text-decoration:none;font-weight:700;font-size:15px}
+.lnk a:first-child{background:var(--ink);color:var(--bg)}
+.vac{padding:20px 0;font-size:18px}
+footer{background:var(--cielo);padding-block:34px 46px}footer .an{display:grid;gap:12px 48px}footer h2{font-size:32px}footer p{max-width:42em}
+@media(min-width:680px){.lis{grid-template-columns:repeat(2,minmax(0,1fr))}.ctl{grid-template-columns:2fr 1fr 1fr 1fr}.ctl .bus{grid-column:auto}}
+@media(min-width:1080px){.lis{grid-template-columns:repeat(3,minmax(0,1fr))}footer .an{grid-template-columns:1fr 1fr}footer h2{grid-column:1/-1}}
+@media(prefers-reduced-motion:no-preference){.pr svg{transition:rotate .25s}}
+</style>
+</head>
+<body>
+<header>
+<div class="an">
+<h1>Ropa argentina</h1>
+<p class="baj">80 marcas que fabrican en Argentina, según cuentan en su propia web, y venden online.</p>
+</div>
+<div class="soga" id="sog" tabindex="0" role="region" aria-label="Las marcas, provincia por provincia"></div>
+<div class="pared"></div>
+</header>
+<main class="an">
+<div class="ctl">
+<label class="bus">Marca, prenda o ciudad<input id="q" type="search" autocomplete="off" placeholder="Pijama, sweater, Posadas…"></label>
+<label>Qué ropa<select id="fr"></select></label>
+<label>Para quién<select id="fp"></select></label>
+<label>Provincia<select id="fv"></select></label>
+</div>
+<label class="chk"><input id="ft" type="checkbox"> Dice que el taller o la fábrica es propio</label>
+<div class="barra"><h2 id="cnt" aria-live="polite"></h2><button class="lk" id="cero" type="button" hidden>Sacar los filtros</button></div>
+<div class="lis" id="lis"></div>
+</main>
+<footer><div class="an"><h2>Quién entra en esta guía</h2>
+<p>Solo cuenta lo que la marca escribe en su web, y en cada ficha está el link. No lo comprobamos en los talleres. Con "marca argentina" o "diseño argentino" no alcanza, y si además vende ropa importada queda afuera. La tela puede venir de otro país.</p>
+<p>Los datos salen de la web de cada marca, de copias guardadas entre octubre y diciembre de 2026. Los precios son ejemplos y pueden haber cambiado. La provincia es la del taller cuando la marca la publica, y si no, la de su local u oficina. Ninguna marca pagó por estar. Es una versión de prueba, con datos del 31 de diciembre de 2026.</p>
+<h2>Tus datos</h2>
+<p>No hace falta cuenta y no hay publicidad. Lo que buscás no sale de tu navegador. La página está alojada en Cloudflare, que puede registrar las visitas, y las letras las carga Google Fonts.</p>
+<p>Si tu marca está mal cargada o querés que la saquemos, escribinos a <!--email_off--><a href="mailto:info@avellanedaynazca.com.ar">info@avellanedaynazca.com.ar</a><!--/email_off-->.</p></div></footer>
+<script src="app-23c64354.js"></script>
+</body>
+</html>
