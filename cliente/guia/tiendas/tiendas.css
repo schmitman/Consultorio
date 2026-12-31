@@ -1,0 +1,72 @@
+/* Tiendas de las guías: mismo papel, tinta y verde que el panel de números */
+:root{color-scheme:light;--paper:#F5F5F4;--ink:#232323;--mut:#5f5f5f;--green:#2F6B49;--suave:#E6EEE8;--rule:#DDDCD7;--card:#FFF;--borde:#8f8e88;--ojo:#8A4B00}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--paper);color:var(--ink);font:450 16px/1.5 'Plus Jakarta Sans',system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:'Cormorant Garamond',Georgia,serif;line-height:1.05;margin:0;font-variant-numeric:lining-nums}
+h1{font-size:clamp(2.2rem,7vw,3rem);font-weight:500}h2{font-size:1.7rem;font-weight:600}
+h3{font-size:1.02rem;font-weight:650;margin:0 0 .7rem}
+p{margin:0}.chico{font-size:.9rem;color:var(--mut)}
+a{color:inherit}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--green);outline-offset:2px}
+input,select,textarea{width:100%;min-height:46px;font-size:16px;padding:.55rem .7rem;border:1px solid var(--borde);background:var(--card);border-radius:0}
+textarea{display:block;min-height:5.2rem;resize:vertical;line-height:1.45}
+.bt{min-height:46px;border:1px solid var(--ink);background:none;padding:.45rem 1rem;font-weight:550}
+.bt.si{background:var(--green);border-color:var(--green);color:#fff}
+.bt:disabled{opacity:.5;cursor:default}
+.lk{border:0;background:none;padding:.35rem 0;min-height:44px;text-decoration:underline;text-underline-offset:3px;text-align:left}
+.dos{max-width:76rem;margin:0 auto;padding:1.4rem 1.1rem 7rem}
+.cab{display:flex;flex-wrap:wrap;gap:.4rem 1.4rem;align-items:baseline;justify-content:space-between;margin-bottom:1rem}
+.seg{display:flex;gap:.4rem;margin:0 0 .6rem}
+.seg button{flex:1;min-height:46px;border:1px solid var(--ink);background:none;font-weight:550;padding:.3rem}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--paper)}
+.busca{display:grid;gap:.5rem;margin-bottom:.5rem}
+.lista{list-style:none;margin:.4rem 0 0;padding:0;border-top:1px solid var(--ink)}
+.lista button{display:block;width:100%;text-align:left;border:0;border-bottom:1px solid var(--rule);background:none;padding:.75rem .5rem;min-height:60px}
+.lista button[aria-current=true]{background:var(--suave)}
+.lista b{font-weight:650;overflow-wrap:anywhere}.lista .off b{color:var(--mut);text-decoration:line-through}
+.lista span{display:block;font-size:.9rem;color:var(--mut)}
+.lista .m{color:var(--green);font-weight:600}
+.pend{background:var(--suave);padding:.8rem 1rem;margin-bottom:1rem}
+.ficha{background:var(--card);border:1px solid var(--rule);padding:1.2rem 1.1rem}
+.ficha>header{display:grid;gap:.3rem;margin-bottom:.4rem}
+.ficha section,.ficha details{border-top:1px solid var(--rule);padding:1.1rem 0}
+.ficha details{padding:.3rem 0}.ficha details[open]{padding-bottom:1.1rem}
+summary{min-height:48px;display:flex;align-items:center;font-weight:650;cursor:pointer}
+summary::before{content:'+';width:1.4rem;font-weight:500;font-size:1.3rem}details[open]>summary::before{content:'−'}
+.c{display:grid;gap:.3rem;margin-bottom:1rem;align-content:start}
+.c>label,.et{font-weight:600;font-size:.95rem}
+.c .pie{font-size:.9rem;color:var(--mut)}
+.c.mio input,.c.mio select,.c.mio textarea{border-color:var(--green);box-shadow:inset 3px 0 0 var(--green);padding-left:.9rem}
+.nota{font-size:.9rem;color:var(--green)}.nota .lk{min-height:40px;padding:0;color:inherit;font-weight:600}
+.nota.ojo{color:var(--ojo)}.mal{color:#A32020;font-size:.9rem;font-weight:600}
+.g2{display:grid;gap:0 1rem}
+.guia{display:grid;gap:.5rem;padding:.2rem 0 1rem}.guia+.guia{border-top:1px solid var(--rule);padding-top:.9rem}
+.sw{display:flex;align-items:center;gap:.7rem;min-height:46px;font-weight:600}
+.sw input{flex:none;width:26px;min-height:26px;height:26px;padding:0;margin:0;accent-color:var(--green)}
+.fila{border:1px solid var(--rule);padding:.8rem;margin-bottom:.7rem;display:grid;gap:.5rem}
+.fila.off{background:var(--paper)}.fila.off .tx{color:var(--mut);text-decoration:line-through}
+.fila .ac{display:flex;flex-wrap:wrap;gap:0 1.2rem}
+.dir{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:.4rem;margin-bottom:.4rem}
+.dir>:only-child{grid-column:1/-1}
+.precios{list-style:none;margin:0;padding:0}.precios li{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:0 .9rem;align-items:center;border-bottom:1px solid var(--rule);min-height:48px}
+.precios .off>span{color:var(--mut);text-decoration:line-through}
+.hist{margin:0;padding:0;list-style:none}.hist li{border-bottom:1px solid var(--rule);padding:.6rem 0;overflow-wrap:anywhere}
+.barra{position:fixed;inset:auto 0 0;background:var(--ink);color:#fff;padding:.7rem 1.1rem calc(.7rem + env(safe-area-inset-bottom));display:flex;gap:.6rem;align-items:center;justify-content:center;flex-wrap:wrap;z-index:5}
+.barra p{flex:1 1 9rem;max-width:26rem}.barra .bt{border-color:#fff}.barra .bt.si{border-color:var(--green)}
+.priv{background:var(--paper);padding:.8rem 1rem;margin-top:.6rem}.priv dl,.ped dl{margin:.3rem 0 0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:.15rem .9rem}
+.cop{min-height:0;padding:0 .3rem;font-size:.9rem}
+dt{color:var(--mut)}dd{margin:0;overflow-wrap:anywhere}
+.ped{background:var(--card);border:1px solid var(--rule);padding:1.1rem;margin-bottom:1rem;display:grid;gap:.8rem}
+.ped .ac{display:flex;flex-wrap:wrap;gap:.6rem}
+.ya{background:#FFF1D6;padding:.8rem 1rem;display:grid;gap:.5rem;justify-items:start}
+.ej{background:#FFE58A;padding:.7rem 1.1rem;text-align:center;font-weight:600}
+.vacio{padding:3rem 1rem;text-align:center;color:var(--mut);border:1px dashed var(--borde)}
+@media(min-width:600px){.g2{grid-template-columns:1fr 1fr}.busca{grid-template-columns:1fr auto}.busca select{width:auto}.guia{grid-template-columns:1fr 1fr;align-items:center}.ficha{padding:1.6rem 1.8rem}}
+@media(max-width:599px){.barra p{flex:1 1 100%}.barra .bt{flex:1}}
+@media(max-width:899px){.con-ficha .izq,.con-ficha .cab,.con-ficha .pend{display:none}.der:not(:has(.ficha,.cargando)){display:none}}
+@media(min-width:900px){.dos .cols{display:grid;grid-template-columns:minmax(0,22rem) minmax(0,1fr);gap:2rem;align-items:start}.izq{position:sticky;top:0;max-height:100vh;overflow:auto;padding:.3rem .3rem 5rem .3rem}.volver{display:none}.busca{grid-template-columns:1fr}.busca select{width:100%}}
+@media(prefers-reduced-motion:no-preference){.bt,.lista button{transition:background .15s}}
+.av{max-width:46rem;margin:0 0 1.4rem}.av>div{display:flex;gap:.6rem;align-items:stretch}.av input{max-width:13rem}

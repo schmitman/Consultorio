@@ -33,3 +33,4 @@ tr.det td{text-align:left;padding:.1rem 0 .75rem;font-size:.9rem;color:var(--mut
 .avisos ul{list-style:none;margin:0;padding:0;max-height:26rem;overflow:auto}.avisos li{padding:.7rem 0 .2rem;border-top:1px solid var(--rule)}.avisos li:first-child{border-top:0}
 .tx{white-space:pre-wrap;overflow-wrap:anywhere}
 .borra{min-height:44px;border:0;background:none;text-decoration:underline;cursor:pointer;padding:0;font-size:.95rem}
+.ir{margin:0 0 1.2rem}.ir a{display:inline-flex;align-items:center;min-height:44px;color:inherit;font-weight:600}
