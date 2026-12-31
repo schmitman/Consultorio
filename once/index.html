@@ -41,9 +41,7 @@ h1{font-size:clamp(33px,5.4vw,52px);font-weight:800;max-width:17em}
 .caja input{flex:1;border:0;background:none;padding:10px;font-size:17px;outline:0}
 .caja:focus-within{outline:3px solid var(--rojo);outline-offset:2px}
 .caja button{width:44px;border:0;background:none;font-size:22px}
-.ops{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
-.ops button,.sel{min-height:44px;border:1.5px solid var(--ink);background:var(--papel);border-radius:10px;padding:0 14px;font-weight:700;max-width:100%}
-.ops [aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.sel{min-height:44px;border:1.5px solid var(--ink);background:var(--papel);border-radius:10px;padding:0 14px;font-weight:700;max-width:100%}
 .cuadra{display:flex;align-items:flex-end;overflow-x:auto;margin-top:20px;--lado:max(16px,calc((100vw - 1240px)/2 + 4vw));padding-inline:var(--lado);scroll-snap-type:x proximity;scroll-padding-inline:16px;min-height:285px}
 .loc{flex:none;width:164px;border:0;background:none;padding:0;scroll-snap-align:start;display:block;position:relative}
 .loc svg{display:block;width:164px;height:236px}
@@ -71,7 +69,7 @@ main{padding-block:30px 44px}
 .t{border:1.5px solid var(--linea);border-radius:14px;background:var(--papel);padding:16px;display:flex;flex-direction:column;gap:10px;scroll-margin-top:16px}
 .t:target,.t.ya{border-color:var(--ink);box-shadow:0 0 0 2px var(--ink)}
 .t h3{font-size:23px}
-.t .ru{font-weight:700;font-size:15px}.r-telas .ru{color:var(--telas)}.r-cotillon .ru{color:var(--cotillon)}.r-blanco .ru{color:var(--blanco)}.r-juguetes .ru{color:var(--juguetes)}.r-bazar .ru{color:var(--bazar)}
+.t .ru{font-weight:700;font-size:15px}.pr{margin-left:8px;color:var(--ink);letter-spacing:.06em;white-space:nowrap}.pr i{font-style:normal;color:var(--sua);opacity:.45}.r-telas .ru{color:var(--telas)}.r-cotillon .ru{color:var(--cotillon)}.r-blanco .ru{color:var(--blanco)}.r-juguetes .ru{color:var(--juguetes)}.r-bazar .ru{color:var(--bazar)}
 .dir{font-size:15px}
 .t dl{display:grid;gap:3px;font-size:15px}.t dl div{display:flex;gap:12px;justify-content:space-between;border-bottom:1px dotted var(--linea);padding-block:3px}.t dd{text-align:right;font-weight:700;white-space:nowrap}.t dd small{display:block;font-size:13px;font-weight:400;color:var(--sua);white-space:normal}
 .avi{font-size:15px;color:var(--rojo)}
@@ -79,9 +77,30 @@ main{padding-block:30px 44px}
 .lnk a{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border-radius:10px;border:1.5px solid var(--linea);text-decoration:none;font-size:15px;font-weight:700}
 .lnk a:first-child{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .vac{padding:26px 0;font-size:17px}
+/* filtros: al costado en pantallas anchas, a pantalla completa en el celular */
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.abre{min-height:48px;margin-top:12px;border:2px solid var(--ink);border-radius:12px;background:var(--ink);color:var(--bg);padding:0 18px;font-weight:700}
+.fil fieldset{border:0;margin:0;padding:0}.fil legend,.fil summary{font-weight:700;font-size:16px;padding:0}
+.fil legend{margin-bottom:9px}.fil summary{cursor:pointer;min-height:44px;display:flex;align-items:center;gap:8px}
+.fil summary::-webkit-details-marker{display:none}.fil summary::before{content:"";flex:none;width:9px;height:9px;border:solid var(--sua);border-width:0 2.5px 2.5px 0;rotate:-45deg;margin:0 5px 0 2px}.fil [open]>summary::before{rotate:45deg}
+.fil details details summary{font-weight:500}.fil details .pil{padding-bottom:10px}
+.pil{display:flex;flex-wrap:wrap;gap:8px}
+.pil button{min-height:44px;border:1.5px solid var(--linea);border-radius:22px;background:var(--papel);padding:5px 14px;font-size:15px;line-height:1.2;text-align:left}
+@media(hover:hover) and (pointer:fine){.pil button{min-height:38px}}
+.pil small{font-size:14px;color:var(--sua);margin-left:5px}
+.pil button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--bg)}.pil [aria-pressed=true] small{color:inherit}
+.pil button:disabled{opacity:.45;cursor:default}
+.barra .abre{margin:0;min-height:44px;border-radius:10px;padding:0 14px}
+.fil .ay{font-size:14px;color:var(--sua);margin-top:8px}
+.fcab,.fpie{display:flex;align-items:center;justify-content:space-between;gap:10px}.fcab h2{font-size:24px}
+.lk{border:0;background:none;min-height:44px;padding:0;text-decoration:underline;font-weight:700}
+.act{padding-top:12px}.act .lk{border:0;background:none;padding:0 6px}.act button{border-color:var(--ink);font-weight:700}.act button span{margin-left:7px;font-size:18px;line-height:1}
+@media(max-width:979px){.fil{display:none}.fil.on{display:block;position:fixed;inset:0;z-index:2000;background:var(--bg);overflow-y:auto;overscroll-behavior:contain;padding:0 max(16px,4vw)}
+.fil.on>*{padding-block:14px;border-bottom:1px solid var(--linea)}.fcab{position:sticky;top:0;background:var(--bg);z-index:1}.fcab button{width:44px;height:44px;border:0;background:none;font-size:28px;line-height:1}
+.fpie{position:sticky;bottom:0;background:var(--bg);border-top:1px solid var(--linea)}.fpie .abre{margin:0;flex:1}body.fijo{overflow:hidden}}
+@media(min-width:980px){.cols{display:grid;grid-template-columns:300px minmax(0,1fr);gap:30px;align-items:start}.fil{position:sticky;top:12px;max-height:calc(100dvh - 24px);overflow-y:auto;display:grid;gap:20px;border:1.5px solid var(--linea);border-radius:14px;padding:16px;scrollbar-width:thin}.abre,.fcab button,.fpie{display:none}}
 footer{background:var(--cielo);padding-block:28px 40px}footer .an{display:grid;gap:8px 40px}footer p{max-width:44em}footer h2{font-size:23px}
 @media(min-width:680px){.lista{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(min-width:1060px){.lista{grid-template-columns:repeat(3,minmax(0,1fr))}}
 </style>
 </head>
 <body>
@@ -92,27 +111,43 @@ footer{background:var(--cielo);padding-block:28px 40px}footer .an{display:grid;g
 <p class="baj">118 tiendas de telas, cotillón, ropa blanca, juguetes y bazar, con su link, si venden por menor o por mayor y algunos precios de ejemplo.</p>
 <p class="car">Versión de prueba, con datos del 30 de diciembre de 2026.</p>
 <div class="caja"><input id="q" type="search" autocomplete="off" placeholder="Buscá lienzo, globos, peluches, Larrea…" aria-label="Buscar tienda, producto o calle"><button id="x" type="button" aria-label="Borrar la búsqueda" hidden>×</button></div>
-<div class="ops"><select class="sel" id="cal" aria-label="Calle"></select><select class="sel" id="mod" aria-label="Forma de venta"><option value="">Por menor y por mayor</option><option value="menor">Vende por menor</option><option value="mayor">Vende por mayor</option><option value="nd">No lo aclara</option></select><select class="sel" id="org" aria-label="Origen"><option value="">Cualquier origen</option><option value="aca algo">Nacional, todo o en parte</option><option value="fab">Fabrica, no dice dónde</option><option value="imp">Importa</option></select></div>
+<button class="abre" id="abre" type="button" aria-expanded="false" aria-controls="fil">Filtros</button>
 </div>
 <div class="cuadra" id="cua" tabindex="0" role="region" aria-label="Los locales, calle por calle"></div>
 <div class="suelo"></div>
 </header>
 <main class="an">
 <div class="rub" id="rub" role="group" aria-label="Rubros"></div>
+<div class="cols">
+<aside class="fil" id="fil" aria-label="Filtros">
+<div class="fcab"><h2>Filtros</h2><button id="cie" type="button" aria-label="Cerrar los filtros">×</button></div>
+<fieldset><legend id="lpro">Qué buscás</legend><div id="fpro"></div></fieldset>
+<fieldset><legend>Precios</legend><div class="pil" id="fpre"></div><p class="ay">Comparamos los precios que publica cada tienda con los de otras de su rubro, en productos parecidos. Si vende por mayor, usamos ese precio.</p></fieldset>
+<fieldset><legend>Compra mínima</legend><div class="pil" id="fmin"></div><p class="ay">Se toma el mínimo más bajo que publica la tienda, en el local o en la web.</p></fieldset>
+<fieldset><legend>Cómo venden</legend><div class="pil" id="fmod"></div></fieldset>
+<fieldset><legend>Envíos</legend><div class="pil" id="fenv"></div></fieldset>
+<fieldset><legend>Además</legend><div class="pil" id="fext"></div></fieldset>
+<fieldset><legend>Origen</legend><div class="pil" id="forg"></div><p class="ay">Al elegir una, aparecen primero las tiendas que lo dicen en su web.</p></fieldset>
+<details id="dcal"><summary>Calle</summary><div class="pil" id="fcal"></div></details>
+<p class="ay">Si una tienda no publica un dato, no aparece al filtrar por ese dato.</p>
+<div class="fpie"><button class="lk" id="cero" type="button">Sacar todos</button><button class="abre" id="ver" type="button"></button></div>
+</aside>
+<section class="res" aria-label="Tiendas">
 <div class="vis" role="group" aria-label="Cómo ver las tiendas"><button id="vta" type="button" aria-pressed="true">Tarjetas</button><button id="vma" type="button" aria-pressed="false">Mapa</button></div>
-<div class="barra"><h2 id="cnt" aria-live="polite"></h2><button class="sel" id="todo" type="button" hidden>Sacar filtros</button>
-<select class="sel" id="ord" aria-label="Orden"><option value="cal">Por calle y altura</option><option value="nom">De la A a la Z</option></select></div>
+<div class="barra"><h2 id="cnt" aria-live="polite"></h2><button class="abre" id="abre2" type="button" aria-expanded="false" aria-controls="fil">Filtros</button><select class="sel" id="ord" aria-label="Orden"><option value="cal">Por calle y altura</option><option value="nom">De la A a la Z</option><option value="bar">Más baratas primero</option><option value="car">Más caras primero</option><option value="min">Menor compra mínima</option></select></div>
+<div class="pil act" id="act" role="group" aria-label="Filtros elegidos" hidden></div>
 <div class="lista" id="lis"></div>
 <div id="mpc" hidden><div class="mapa" id="mp" role="region" aria-label="Mapa de las tiendas"></div><p class="mpt" id="mpt">Cargando el mapa…</p><div class="lista uno" id="mf"></div></div>
+</section></div>
 </main>
 <footer><div class="an"><h2>De dónde salen los datos</h2>
 <p>Todo sale de la web de cada tienda. Si la tienda no publica un dato, la ficha lo dice o lo deja afuera. También avisa cuando la dirección sale de Google Maps o la web de la tienda da dos distintas.</p>
-<p>Los precios son ejemplos del 30/12/2026 y cambian seguido, así que confirmalos antes de ir. Ninguna tienda pagó por estar. Los dibujos de los locales son inventados.</p>
+<p>Los precios son ejemplos del 30/12/2026 y cambian seguido, así que confirmalos antes de ir. Con $, $$ y $$$ marcamos si una tienda es más barata, está en el medio o es más cara que otras de su rubro, comparando lo que publican por tres productos parecidos o más. La que no tiene marca no muestra precios o no se puede comparar. Ninguna tienda pagó por estar. Los dibujos de los locales son inventados.</p>
 <h2>Tus datos</h2>
 <p>No hace falta cuenta y no hay publicidad. Lo que buscás no sale de tu navegador. La página está alojada en Cloudflare, que puede registrar las visitas, y las letras las carga Google Fonts.</p>
 <p>Contamos nosotros cuántas visitas hay, cuántas veces se ve cada tienda, cuántas se tocan sus links y cuántas se toca el botón a la guía de Flores. Son totales por día, sin registrar quién fue, y podemos compartirlos con las tiendas. Tu navegador anota qué ya se contó hoy para no sumarte dos veces.</p>
 <p>Si tu tienda está mal cargada o querés que la saquemos, escribinos a <!--email_off--><a href="mailto:info@avellanedaynazca.com.ar">info@avellanedaynazca.com.ar</a><!--/email_off-->, el mismo mail de la guía de Flores.</p></div></footer>
-<script src="app.js?v=5227106d"></script>
+<script src="app-c6b54b6f.js"></script>
 <script src="contar.js?v=bf461524"></script>
 </body>
 </html>
