@@ -15,9 +15,8 @@ const parte = (i, o) => new Date(i + 'T12:00').toLocaleDateString('es-AR', o).re
 const cuando = (t) => { const d = new Date(t); return `${fecha(iso(d))} a las ${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`; };
 
 const guardados = (pre) => Object.entries(S).filter(([k, v]) => k.startsWith(pre + ':') && v).map(([k, v]) => [k.slice(pre.length + 1), v]);
-const todas = () => [...B.personas, ...guardados('nueva').map(([id, v]) => ({ ...v, id, nivel: 0, tono: 'rosa', grupo: 'contactar' })).sort((a, b) => a.id.localeCompare(b.id))];
+const todas = () => [...B.personas, ...guardados('nueva').map(([id, v]) => ({ ...v, id, nivel: 0, grupo: 'contactar' })).sort((a, b) => a.id.localeCompare(b.id))];
 const de = (id) => todas().find((p) => p.id === id);
-const fria = (p) => p.grupo !== 'cliente' && p.ultimo && dias(p.ultimo) > 30;
 
 function decir(t) { const d = $('#dicho'); d.textContent = t; d.classList.add('si'); clearTimeout(decir.t); decir.t = setTimeout(() => d.classList.remove('si'), 3200); }
 async function pedir(ini) {
@@ -42,50 +41,77 @@ function guardar(clave, valor, texto) {
   });
 }
 
-function flor(p, px, paso = 11) {
-  const n = Math.max(1, p.nivel), H = n * paso;
-  return `<svg width="${17 * px}" height="${H * px}" viewBox="0 0 17 ${H}" aria-hidden="true">${celdas(n, p.tono, paso).map(([x, y, w, h, k]) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${k}"/>`).join('')}</svg>`;
-}
 const proximo = (p) => `<label>Próximo contacto<input type="date" id="prox-${esc(p.id)}" data-prox="${esc(p.id)}" value="${esc(S['prox:' + p.id])}"></label>`;
 function filaPersona(p) {
   return `<article class="persona"><div><h3><a href="#${esc(p.id)}">${esc(p.nombre)}</a></h3><p>${esc(p.linea)}</p><p class="chico">${p.ultimo ? `Último mail ${hace(p.ultimo)}` : 'Todavía sin contacto'}${p.mail ? ` · <a href="${url(p.mail)}" target="_blank" rel="noopener">Abrir el mail</a>` : ''}</p></div>${proximo(p)}</article>`;
 }
 
-function fechas() {
-  const contactos = guardados('prox').filter(([id]) => de(id)).map(([id, f]) => [f, '', `Escribirle a ${de(id).corto}`, id]);
-  const planes = B.personas.flatMap((p) => { const ss = C[p.slug]?.plan?.semanas || []; return ss.map((s, i) => [s.hasta, '', `${p.corto} termina ${i === ss.length - 1 ? 'su plan' : 'la semana ' + s.n}`, p.id]); });
-  return [...B.agenda, ...contactos, ...planes].filter((x) => x[0] >= hoy()).sort((a, b) => a[0].localeCompare(b[0]));
+// Lo que hay en cada día. firme: confirmado. Lo propuesto se dibuja distinto, para no tomarlo por cita.
+function eventos() {
+  const base = B.agenda.map(([f, h, t, id, tipo, hasta]) => ({ f, h, t, id, firme: tipo !== 'propuesta', hasta: hasta || f }));
+  const contactos = guardados('prox').filter(([id]) => de(id)).map(([id, f]) => ({ f, h: '', t: `Escribirle a ${de(id).corto}`, id, firme: true, hasta: f }));
+  const planes = B.personas.flatMap((p) => { const ss = C[p.slug]?.plan?.semanas || []; return ss.map((s, i) => ({ f: s.hasta, h: '', t: `${p.corto} termina ${i === ss.length - 1 ? 'su plan' : `la semana ${s.n} de su plan`}`, id: p.id, firme: true, hasta: s.hasta })); });
+  return [...base, ...contactos, ...planes].sort((a, b) => a.f.localeCompare(b.f) || b.firme - a.firme);
 }
-function agenda() {
-  return fechas().map(([f, h, t, id]) => `<div class="dia${f === hoy() ? ' es-hoy' : ''}"><div><b>${+f.split('-')[2]}</b><span>${f === hoy() ? 'hoy' : parte(f, { weekday: 'short' }) + ' ' + parte(f, { month: 'short' })}</span></div><div>${id ? `<a href="#${esc(id)}">${esc(t)}</a>` : esc(t)}${h ? `<div class="chico">${esc(h)}</div>` : ''}</div></div>`).join('') || '<p class="chico">No hay nada agendado.</p>';
+// Lo que tiene un día exacto va antes que lo que ocupa varios.
+const enDia = (xs, f) => xs.filter((x) => x.f <= f && f <= x.hasta).sort((a, b) => (a.f !== a.hasta) - (b.f !== b.hasta));
+const sumar = (i, n) => { const d = new Date(i + 'T12:00'); d.setDate(d.getDate() + n); return iso(d); };
+const mover = (m, n) => { const [y, k] = m.split('-').map(Number); return iso(new Date(y, k - 1 + n, 1)).slice(0, 7); };
+let mes = null, fijo = null;
+// En los últimos días del mes abre en el que sigue: la primera fila igual muestra esta semana.
+const mesInicial = () => { const m = hoy().slice(0, 7); return sumar(hoy(), 3).slice(0, 7) !== m ? mover(m, 1) : m; };
+function calendario() {
+  mes ||= mesInicial();
+  const xs = eventos(), uno = mes + '-01', ini = sumar(uno, -((new Date(uno + 'T12:00').getDay() + 6) % 7));
+  const fin = sumar(mover(mes, 1) + '-01', -1), filas = Math.ceil((Math.round((new Date(fin + 'T12:00') - new Date(ini + 'T12:00')) / 864e5) + 1) / 7);
+  const nombre = parte(uno, { month: 'long' });
+  const celda = (f) => {
+    const ev = enDia(xs, f), cl = [f === hoy() && 'hoyes', f.slice(0, 7) !== mes && 'otro', ev.some((x) => x.firme) && 'firme', ev.some((x) => !x.firme) && 'propuesta'].filter(Boolean).join(' ');
+    const n = `<span>${+f.slice(8)}</span>`;
+    return ev.length ? `<button type="button" class="${cl}" data-dia="${f}" aria-expanded="false" aria-label="${esc(`${parte(f, { weekday: 'long', day: 'numeric', month: 'long' })}: ${ev.map((x) => `${x.t}${x.firme ? '' : ' (a confirmar)'}`).join('; ')}`)}">${n}</button>` : `<div class="${cl}">${n}</div>`;
+  };
+  return `<div class="cal" id="cal"><div class="cal-top"><h2>${nombre[0].toUpperCase() + nombre.slice(1)} <small>${mes.slice(0, 4)}</small></h2><div><button type="button" data-mes="-1" aria-label="Mes anterior">←</button><button type="button" data-mes="1" aria-label="Mes siguiente">→</button></div></div>
+    <div class="cal-dias" aria-hidden="true">${['L', 'M', 'M', 'J', 'V', 'S', 'D'].map((d) => `<span>${d}</span>`).join('')}</div>
+    <div class="cal-mes">${Array.from({ length: filas * 7 }, (_, i) => celda(sumar(ini, i))).join('')}</div>
+    <p class="cal-pie"><span><i class="firme"></i>Confirmado</span><span><i class="propuesta"></i>A confirmar</span></p>
+    <div class="globo" id="globo" hidden></div></div>`;
+}
+// Con el cursor (o el teclado) se asoma; con un clic o un toque queda abierto y se puede usar el link.
+function asomar(b, clavado) {
+  const g = $('#globo'), cal = $('#cal'); if (!g) return;
+  document.querySelectorAll('[data-dia][aria-expanded=true]').forEach((x) => x.setAttribute('aria-expanded', 'false'));
+  if (!b) { g.hidden = true; fijo = null; return; }
+  const f = b.dataset.dia, t = parte(f, { weekday: 'long', day: 'numeric', month: 'long' });
+  fijo = clavado ? f : null;
+  b.setAttribute('aria-expanded', 'true');
+  g.innerHTML = `<b>${f === hoy() ? 'Hoy, ' + t : t[0].toUpperCase() + t.slice(1)}</b>${enDia(eventos(), f).map((x) => `<p class="${x.firme ? 'firme' : 'propuesta'}">${esc(x.t)}${x.h ? `<small>${esc(x.h)}</small>` : ''}${x.id ? `<a href="#${esc(x.id)}">Abrir su ficha</a>` : ''}</p>`).join('')}`;
+  g.classList.toggle('fijo', !!clavado); g.hidden = false;
+  const c = cal.getBoundingClientRect(), r = b.getBoundingClientRect(), w = g.offsetWidth;
+  g.style.left = Math.max(0, Math.min(c.width - w, r.left - c.left + r.width / 2 - w / 2)) + 'px';
+  g.style.top = r.bottom - c.top + 6 + 'px';
 }
 
 function portada() {
   const a = (B.avisos || []).find((x) => !S['visto:' + x.id]);
   if (a) return `<h1>${esc(a.titulo)}<span class="dot">.</span></h1><p>${esc(a.texto)}</p><div class="fila"><a class="boton lleno" href="#${esc(a.persona)}">Abrir su ficha</a><button type="button" class="suave" data-visto="${esc(a.id)}">Ya está</button></div>`;
-  const [f, , t, id] = fechas()[0] || [];
-  if (!f) return '<h1>Nada en la agenda<span class="dot">.</span></h1><p>Ponele fecha a un contacto y aparece acá.</p>';
-  return `<h1>Lo próximo: ${f === hoy() ? 'hoy' : fecha(f)}<span class="dot">.</span></h1><p>${esc(t)}.</p>${id ? `<a class="boton lleno" href="#${esc(id)}">Abrir la ficha</a>` : ''}`;
+  const { f: desde, t, id, firme } = eventos().find((x) => x.hasta >= hoy()) || {}, f = desde && desde < hoy() ? hoy() : desde;
+  if (!f) return '<h1>Nada en la agenda<span class="dot">.</span></h1><p>Ponele fecha a un contacto y aparece en el calendario.</p>';
+  return `<h1>Lo próximo: ${f === hoy() ? 'hoy' : fecha(f)}<span class="dot">.</span></h1><p>${esc(t)}${firme ? '' : ', a confirmar'}.</p>${id ? `<a class="boton lleno" href="#${esc(id)}">Abrir la ficha</a>` : ''}`;
 }
 const OFERTAS = ['Diagnóstico 1 a 1', 'Programa integral', 'Laboratorio grupal', 'Mesa grupal', 'Preparación de entrevistas'];
 function inicio() {
   const ps = todas(), g = (k) => ps.filter((p) => p.grupo === k), E = B.etapas;
   const lista = (titulo, texto, xs, vacio) => `<section class="grupo"><h2>${titulo}</h2>${texto ? `<p class="chico">${texto}</p>` : ''}${xs.map(filaPersona).join('') || `<p class="chico vacio">${vacio}</p>`}</section>`;
-  const bajo = (p) => p.grupo === 'responder' ? '<small class="urge">te espera</small>' : p.grupo === 'contactar' ? '<small>por contactar</small>' : `<small>${hace(p.ultimo)}</small>`;
   return `<div class="inicio"><div class="ancho hoy">${portada()}</div>
-  <section class="prado" aria-label="En qué etapa está cada persona"><div class="ancho" tabindex="0"><div class="campo" style="--n:${ps.length}">
-    <div class="lineas" id="lineas"></div><div class="niveles">${E.map((e, i) => `<span style="top:calc(var(--paso)*${5 - i} + 14px)">${esc(e)}</span>`).join('')}</div>
-    ${ps.map((p) => `<a class="flor${fria(p) ? ' palida' : ''}" href="#${esc(p.id)}" aria-label="${esc(p.nombre)}: ${esc(E[p.nivel - 1] || 'por contactar')}"><i data-flor="${esc(p.id)}"></i><span>${esc(p.corto)}${bajo(p)}</span></a>`).join('')}
-  </div></div></section>
-  <div class="ancho pie-prado"><p class="chico">Cada flor es una persona, y crece con cada etapa. Las pálidas llevan más de 30 días sin movimiento.</p></div>
+  <section class="etapas"><div class="ancho"><h2>Dónde está cada persona</h2>${GRAFICO(E, ps, { dias, esc })}</div></section>
   <div class="ancho dos"><div>
     <section class="grupo"><h2>Cómo viene</h2><p>${esc(B.resumen)}</p><p class="chico">${esc(B.fuente)}</p></section>
     ${g('responder').length ? lista('Te toca responder', '', g('responder'), '') : ''}
-    ${lista('Para seguimiento', 'Vos escribiste último. Si les ponés fecha, aparecen en la agenda.', g('seguir'), 'No hay nadie para seguir.')}
+    ${lista('Para seguimiento', 'Vos escribiste último. Si les ponés fecha, aparecen en el calendario.', g('seguir'), 'No hay nadie para seguir.')}
     <section class="grupo"><h2>Por contactar</h2>${g('contactar').map((p) => filaPersona(p) + `<button type="button" class="suave" data-sacar="${esc(p.id)}">Sacar a ${esc(p.corto)}</button>`).join('') || '<p class="chico vacio">Todavía no anotaste a nadie. Sumá a quien quieras.</p>'}
       <form class="alta" id="alta"><label>Nombre<input id="alta-nombre" name="nombre" required maxlength="80" value="${esc(alta.nombre)}"></label><label>De dónde viene<input id="alta-origen" name="origen" maxlength="120" value="${esc(alta.origen)}"></label><label>Qué le ofrecerías<select id="alta-oferta" name="oferta">${OFERTAS.map((x) => `<option${x === alta.oferta ? ' selected' : ''}>${x}</option>`).join('')}</select></label><label>Cuándo le escribís<input id="alta-cuando" name="cuando" type="date" value="${esc(alta.cuando)}"></label><div class="todo"><button class="lleno">Sumar</button></div></form></section>
     <section class="grupo"><h2>Clientes</h2>${g('cliente').map(filaPersona).join('') || '<p class="chico vacio">Todavía no hay clientes.</p>'}</section>
-  </div><aside class="agenda"><h2>Agenda</h2>${agenda()}</aside></div></div>`;
+  </div><aside class="agenda">${calendario()}</aside></div></div>`;
 }
 
 const pasos = (p) => `<ol class="pasos">${B.etapas.map((e, i) => { const f = p.pasos?.[e]; return `<li class="${i < p.nivel ? '' : 'falta'}">${esc(e)}<small>${(p.saltea || []).includes(e) ? 'reservó directo' : f ? (i === B.etapas.length - 1 ? 'hasta el ' : '') + fecha(f) : ''}</small></li>`; }).join('')}</ol>`;
@@ -121,22 +147,16 @@ function uso(p) {
 }
 function ficha(p) {
   const cuerpo = uso(p) || `<section class="grupo"><h2>Qué busca</h2><p>${esc(p.pidio || 'Todavía no hablaron.')}</p></section>`;
-  return `<div class="ancho"><div class="ficha-top">${flor(p, 3)}<div><h1>${esc(p.nombre)}<span class="dot">.</span></h1><p>${esc(p.linea)}</p></div></div>${pasos(p)}<div class="dos"><div>${cuerpo}</div>${costado(p)}</div></div>`;
+  return `<div class="ancho"><div class="ficha-top"><h1>${esc(p.nombre)}<span class="dot">.</span></h1><p>${esc(p.linea)}</p></div>${pasos(p)}<div class="dos"><div>${cuerpo}</div>${costado(p)}</div></div>`;
 }
 
-function flores() {
-  const c = $('.campo'); if (!c) return;
-  const paso = parseFloat(getComputedStyle(c).getPropertyValue('--paso')) || 46;
-  document.querySelectorAll('[data-flor]').forEach((i) => { i.innerHTML = flor(de(i.dataset.flor), paso / 11); });
-  $('#lineas').innerHTML = B.etapas.map((_, i) => `<span style="bottom:${58 + paso * (i + 1)}px"></span>`).join('');
-}
 let antes = null;
 function pintar() {
   const id = decodeURIComponent(location.hash.slice(1)), p = de(id);
   $('#volver').hidden = !p;
   $('main').innerHTML = p ? ficha(p) : inicio();
   document.title = p ? `${p.corto} · Tablero de clientes` : 'Tablero de clientes';
-  flores();
+  fijo = null;
   if (antes !== null && antes !== id) scrollTo(0, 0);
   antes = id;
 }
@@ -146,10 +166,13 @@ const guardarNota = (id, texto) => { clearTimeout(pendientes[id]); delete pendie
 
 function escuchar() {
   addEventListener('hashchange', pintar);
-  let ancho = innerWidth; addEventListener('resize', () => { if (innerWidth !== ancho) { ancho = innerWidth; flores(); } });
+  addEventListener('resize', () => asomar(null));
+  document.addEventListener('mouseover', (e) => { if (fijo) return; const b = e.target.closest('[data-dia]'); if (b || !$('#globo')?.hidden) asomar(b); });
+  document.addEventListener('focusin', (e) => { const b = e.target.closest('[data-dia]'); if (b && !fijo && b.matches(':focus-visible')) asomar(b); });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') asomar(null); });
   document.addEventListener('change', (e) => {
     const d = e.target.dataset;
-    if (d.prox) { guardar('prox:' + d.prox, e.target.value || null, e.target.value ? 'Quedó en la agenda' : 'Lo saqué de la agenda'); repintar('#prox-' + CSS.escape(d.prox)); }
+    if (d.prox) { guardar('prox:' + d.prox, e.target.value || null, e.target.value ? 'Quedó en el calendario' : 'Lo saqué del calendario'); repintar('#prox-' + CSS.escape(d.prox)); }
     if (d.nota) guardarNota(d.nota, e.target.value);
   });
   document.addEventListener('input', (e) => {
@@ -174,7 +197,11 @@ function escuchar() {
     }
   });
   document.addEventListener('click', (e) => {
-    const b = e.target.closest('button'); if (!b) return; const d = b.dataset;
+    const b = e.target.closest('button');
+    if (b?.dataset.dia) return asomar(fijo === b.dataset.dia ? null : b, true);
+    if (fijo && !e.target.closest('#globo')) asomar(null);
+    if (!b) return; const d = b.dataset;
+    if (d.mes) { mes = mover(mes, +d.mes); $('#cal').outerHTML = calendario(); $(`[data-mes="${d.mes}"]`).focus({ preventScroll: true }); }
     if (d.visto) { guardar('visto:' + d.visto, true); repintar(); }
     if (d.sacar) { guardar('nueva:' + d.sacar, null, 'Listo'); for (const k of ['prox:', 'nota:']) if (S[k + d.sacar]) guardar(k + d.sacar, null); repintar(); }
     if (d.liga) { const k = 'ligas:' + location.hash.slice(1), xs = S[k].filter((_, i) => i !== +d.liga); guardar(k, xs.length ? xs : null, 'Listo'); repintar(); }
