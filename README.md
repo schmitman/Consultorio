@@ -39,6 +39,7 @@ Cada cliente entra por `maraschmitman.com/<Nombre>` con su mail; Mara entra por 
 - `avellaneda/`: solo pasa a la dirección nueva y lleva las tiendas guardadas. `functions/avellaneda/contar.js` queda para quien tenga la página vieja abierta.
 - **Contador:** la guía avisa a `POST /contar` (y la vieja a `/avellaneda/contar`) (`functions/avellaneda/contar.js`), que suma totales por día y por tienda en la base D1 con binding `DB_GUIA` (`scripts/guia-schema.sql`). No guarda datos de quien visita. Sin la base, no hace nada.
 - **Avisos de errores:** el bichito de la guía manda a `POST /avisar` (`guia/functions/avisar.js`), que guarda el texto en la tabla `avisos` de la misma base, sin datos de quién fue. Se leen y se borran en el panel.
+- **Sumá tu tienda:** `/suma-tu-tienda` en las dos guías manda a `POST /sumar` (`functions/_lib/sumar.js`), que guarda el pedido en la base D1 con binding `DB_PEDIDOS` (`scripts/pedidos-schema.sql`). `GET /sumar` da el CUIT que muestra el aviso, que Mara carga en su panel. Recibe solo si el proyecto tiene la variable `SUMAR` en `si`: sacarla lo cierra. Pruebas: `node --test scripts/sumar-tienda.test.mjs`.
 - **Panel:** `/cliente/guia/`, solo para Mara, detrás de Cloudflare Access. Los números no están en este repo.
 - **Pruebas:** `node --test scripts/guia.test.mjs scripts/guia-avisos.test.mjs`.
 
