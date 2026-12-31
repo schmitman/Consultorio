@@ -31,6 +31,7 @@ Cada cliente entra por `maraschmitman.com/<Nombre>` con su mail; Mara entra por 
 
 - **Ingreso:** tiene su propia aplicación en Cloudflare Access (cubre `/interno` y `/api/interno`), con su propia audiencia en la variable `ACCESS_AUD_INTERNO`. El ingreso de los clientes no sirve acá. `functions/interno/[[ruta]].js` y `functions/api/interno.js` validan el token en cada pedido: sin la sesión de Mara no salen ni la página ni los datos, tampoco en `.pages.dev`.
 - **Datos:** tabla `interno` de la base `DB_CLIENTES` (`scripts/interno-schema.sql`). **Nunca van a este repo.** Las personas, la agenda y el resumen están en la clave `base`; el resto lo carga Mara desde la página.
+- **Agenda:** cada fila de `agenda` es `[fecha, detalle, texto, id de la persona, "firme" o "propuesta", fecha final]`. El calendario dibuja lo propuesto con borde punteado, para no tomarlo por cita. `interno/grafico.js` arma el cuadro de etapas.
 - **Pruebas:** `node --test scripts/interno.test.mjs`.
 
 ## Guía de tiendas y su contador

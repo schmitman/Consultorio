@@ -39,7 +39,7 @@ test('sin la sesión de Mara no sale ni la página ni un dato', async () => {
   for (const t of malos) {
     const { s, d } = await pedir(t); assert.equal(s, 401); assert.deepEqual(d, { ok: false, error: 'sin_sesion' });
     assert.equal((await pedir(t, { put: { clave: 'nota:a', valor: 'x' } })).s, 401);
-    for (const f of ['', 'app.js', 'lupinos.jpg']) { const r = await ver(f, t); assert.equal(r.status, 403); assert.doesNotMatch(await r.text(), /archivo/); }
+    for (const f of ['', 'app.js', 'grafico.js']) { const r = await ver(f, t); assert.equal(r.status, 403); assert.doesNotMatch(await r.text(), /archivo/); }
   }
   for (const falta of ['ACCESS_TEAM_DOMAIN', 'ACCESS_AUD_INTERNO', 'MARA_EMAILS']) {
     const e = { ...env, [falta]: '' };

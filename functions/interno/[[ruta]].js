@@ -4,7 +4,7 @@
 import { CABECERAS_PRIVADAS } from '../_lib/acceso.js';
 import { esInterno } from '../_lib/interno.js';
 
-const ARCHIVOS = ['app.js', 'flor.js', 'estilo.css', 'lupinos.jpg'];
+const ARCHIVOS = ['app.js', 'grafico.js', 'estilo.css'];
 
 export async function onRequest({ request, env, params }) {
   const responder = (cuerpo, status, tipo = 'text/plain; charset=utf-8') => new Response(cuerpo, { status, headers: { ...CABECERAS_PRIVADAS, 'content-type': tipo } });
