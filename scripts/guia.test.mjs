@@ -4,14 +4,14 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { DatabaseSync } from 'node:sqlite';
 import { onRequestPost } from '../functions/avellaneda/contar.js';
-import { onRequestPost as onceContar } from '../once/functions/contar.js';
-import { onRequestPost as nacionalContar } from '../nacional/functions/contar.js';
+import { contador } from '../functions/_lib/contador.js';
 import { onRequestGet } from '../functions/api/cliente/guia.js';
 import { diaAr } from '../functions/_lib/conteo.js';
 import { TIENDAS } from '../functions/_lib/tiendas-guia.js';
 import { TIENDAS as DE_ONCE } from '../functions/_lib/tiendas-once.js';
 import { MARCAS } from '../functions/_lib/marcas-nacional.js';
 
+const onceContar = contador('once'), nacionalContar = contador('nacional'); // los sitios de las guías viven en schmitman/guias-de-tiendas
 const H = 'https://maraschmitman.com', EQUIPO = 'https://prueba.cloudflareaccess.com';
 const [A, B] = Object.keys(TIENDAS);
 function base() {

@@ -1,7 +1,7 @@
 # El diseño nuevo pasó a la raíz: los links viejos a /nuevodiseno/ (y a las versiones de prueba) redirigen a la portada
 /nuevodiseno    /    301
 /nuevodiseno/*  /    301
-# La guía de tiendas tiene su dominio: la carpeta que usa ese proyecto no se muestra acá
+# Las guías de tiendas tienen su dominio y su repositorio (schmitman/guias-de-tiendas)
 /guia    https://avellanedaynazca.com.ar/    301
 /guia/*  https://avellanedaynazca.com.ar/:splat    301
 /once    https://tiendasdeonce.com.ar/    301

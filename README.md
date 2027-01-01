@@ -34,18 +34,12 @@ Cada cliente entra por `maraschmitman.com/<Nombre>` con su mail; Mara entra por 
 - **Agenda:** cada fila de `agenda` es `[fecha, detalle, texto, id de la persona, "firme" o "propuesta", fecha final]`. El calendario dibuja lo propuesto con borde punteado, para no tomarlo por cita. `interno/grafico.js` arma el cuadro de etapas.
 - **Pruebas:** `node --test scripts/interno.test.mjs`.
 
-## Guía de tiendas y su contador
-- `guia/`: la guía de tiendas de avellanedaynazca.com.ar (se genera afuera de este repo; no se edita a mano). La publica un proyecto aparte de Cloudflare Pages, `guia-avellaneda`, con `guia` como carpeta raíz y su propia función en `guia/functions/`.
-- `avellaneda/`: solo pasa a la dirección nueva y lleva las tiendas guardadas. `functions/avellaneda/contar.js` queda para quien tenga la página vieja abierta.
-- **Contador:** la guía avisa a `POST /contar` (y la vieja a `/avellaneda/contar`) (`functions/avellaneda/contar.js`), que suma totales por día y por tienda en la base D1 con binding `DB_GUIA` (`scripts/guia-schema.sql`). No guarda datos de quien visita. Sin la base, no hace nada.
-- **Avisos de errores:** el bichito de la guía manda a `POST /avisar` (`guia/functions/avisar.js`), que guarda el texto en la tabla `avisos` de la misma base, sin datos de quién fue. El de Ropa argentina (`nacional/functions/avisar.js`) va a la tabla `avisos_nacional`. Se leen y se borran en el panel, que dice de qué guía es cada uno.
-- **Sumá tu tienda:** `/suma-tu-tienda` en las guías de Flores y Once, y `/suma-tu-marca` en Ropa argentina, mandan a `POST /sumar` (`functions/_lib/sumar.js`), que guarda el pedido en la base D1 con binding `DB_PEDIDOS` (`scripts/pedidos-schema.sql`). `GET /sumar` da el CUIT que muestra el aviso, que Mara carga en su panel. Recibe solo si el proyecto tiene la variable `SUMAR` en `si`: sacarla lo cierra. Pruebas: `node --test scripts/sumar-tienda.test.mjs`.
-- **Panel:** `/cliente/guia/`, solo para Mara, detrás de Cloudflare Access. Los números no están en este repo.
-- **Pruebas:** `node --test scripts/guia.test.mjs scripts/guia-avisos.test.mjs`.
-
-## Guía de Once
-- `once/`: la guía de tiendas de tiendasdeonce.com.ar (se genera afuera de este repo; no se edita a mano). La publica un proyecto aparte de Cloudflare Pages, `tiendas-de-once`, con `once` como carpeta raíz. Son solo archivos: no tiene funciones, contador ni base.
-- `nacional/`: la guía Ropa argentina, de ropaargentina.com (se genera afuera de este repo; no se edita a mano, salvo `nacional/functions/`). La publica un proyecto aparte de Cloudflare Pages, `ropa-argentina`, con `nacional` como carpeta raíz. Cuenta en la tabla `conteo_nacional` y mide con Google Analytics (`nacional/medir.js`).
+## Panel de las guías de tiendas
+Las guías (avellanedaynazca.com.ar, tiendasdeonce.com.ar y ropaargentina.com) viven desde el 1/1/2027 en un repositorio propio, `schmitman/guias-de-tiendas`. Acá quedan:
+- **Panel:** `/cliente/guia/` y `/cliente/guia/tiendas/`, solo para Mara, detrás de Cloudflare Access. Lee las bases D1 con bindings `DB_GUIA` (contador y avisos), `DB_TIENDAS` y `DB_PEDIDOS`. Los números no están en este repo.
+- **`avellaneda/`:** solo pasa a la dirección nueva de la guía de Flores y lleva las tiendas guardadas. `functions/avellaneda/contar.js` queda para quien tenga la página vieja abierta. `_redirects` lleva `/guia`, `/once` y `/nacional` a cada sitio.
+- **Copias compartidas con `guias-de-tiendas`** (si cambia una, se cambia en los dos): en `functions/_lib/`, `avisos.js`, `contador.js`, `conteo.js`, `pedidos.js`, `tiendas.js` y las listas `tiendas-guia.js`, `tiendas-once.js` y `marcas-nacional.js`; en `scripts/`, `guia-schema.sql` y `pedidos-schema.sql`. Las listas las escribe la publicación de las guías.
+- **Pruebas:** `node --test scripts/guia.test.mjs scripts/guia-avisos.test.mjs scripts/tiendas.test.mjs`.
 
 ## Contenido
 Textos, programas, preguntas frecuentes y prensa viven en `nuevodiseno-src/src/content.ts`.

@@ -1,4 +1,0 @@
-User-agent: *
-Allow: /
-
-Sitemap: https://avellanedaynazca.com.ar/sitemap.xml

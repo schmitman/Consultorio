@@ -1,8 +1,0 @@
-/*
-  Content-Security-Policy: default-src 'none'; script-src 'self' https://*.googletagmanager.com; connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com; img-src 'self' data: https://*.google-analytics.com https://*.googletagmanager.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; base-uri 'none'; form-action 'self'; frame-ancestors 'none'
-  X-Content-Type-Options: nosniff
-  Referrer-Policy: strict-origin-when-cross-origin
-  Permissions-Policy: camera=(), microphone=(), geolocation=()
-# la dirección provisoria queda fuera de los buscadores, para que la guía no salga repetida
-https://guia-avellaneda.pages.dev/*
-  X-Robots-Tag: noindex

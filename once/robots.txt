@@ -1,4 +1,0 @@
-User-agent: *
-Allow: /
-
-Sitemap: https://tiendasdeonce.com.ar/sitemap.xml
